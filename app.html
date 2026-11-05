@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){top.location=self.location}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MRLN — Private money & health</title>
@@ -8233,8 +8233,17 @@ window.__bootFX=(function(){var done=false,MIN=0,FADE=200;
   // Apply a parsed data object (from a MRLNDATA code OR a master file's embedded
   // state — same field names). NEVER imports the owner signing key; that lives in
   // #__ownerKeySrc and is ignored here, so minting stays off on the importing device.
+  // Imported files come from outside: an id is rendered into HTML attributes, so it may only hold id characters.
+  function scrubIds(o){
+    if(Array.isArray(o)) o.forEach(scrubIds);
+    else if(o && typeof o==='object') Object.keys(o).forEach(function(k){
+      if(k==='id' && typeof o[k]==='string') o[k]=o[k].replace(/[^\w.:-]/g,''); else scrubIds(o[k]);
+    });
+    return o;
+  }
   function applyImportedData(d){
     if(!d || !d.cfg || !d.cfg.groups) throw new Error('Not a valid MRLN data set');
+    scrubIds(d);
     MODEL = d.cfg; ensureIds(MODEL); STATE.cfg = MODEL;
     STATE.workouts=d.workouts||[]; STATE.calendar=d.calendar||{}; STATE.log=d.log||[]; STATE.body=d.body||{}; STATE.prs=d.prs||[]; STATE.notes=d.notes||[]; STATE.foodLog=d.foodLog||[]; STATE.media=d.media||[]; STATE.tax=d.tax||{};
     STATE.savingsBoxes=d.savingsBoxes||[];
