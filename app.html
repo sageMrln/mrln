@@ -1678,7 +1678,7 @@ if(location.hostname==='mrln.online'&&location.protocol==='http:'){location.repl
    from when this runs. Pure decoration: reads no app state, only a DOM node + the clock. */
 /* Single source of truth for the app build. MUST equal sw.js VERSION — green.js fails the gate
    if they drift. Shown on the lock screen (below) + Settings so a stale-cache device is diagnosable. */
-window.APP_VER='v49';   // keep equal to VERSION in sw.js: Settings flags any difference as a stale cache
+window.APP_VER='v50';   // keep equal to VERSION in sw.js: Settings flags any difference as a stale cache
 window.__bootFX=(function(){var done=false,MIN=0,FADE=200;
   function nowMs(){return (window.performance&&performance.now)?performance.now():0;}
   function kill(){var el=document.getElementById('boot');if(!el)return;el.classList.add('boot-out');
@@ -2145,7 +2145,8 @@ window.__bootFX=(function(){var done=false,MIN=0,FADE=200;
          and the incomeLog mini-viz renders only when a real series exists (§I: a
          sparkline with no series never ships). -->
     <div class="home-hero t-card" id="homeHero">
-      <div class="hero" title="What's left in a typical month after bills and debt, before savings.">
+      <div class="hero" id="bankNow" style="display:none;margin-bottom:16px;cursor:pointer" title="Tap to update"><div class="hero-lbl" data-i18n="Available in your bank">Available in your bank</div><div class="hero-num"><span id="bankNowVal">—</span></div><div class="hh-why" id="bankNowAsOf" data-i18n-skip></div></div>
+        <div class="hero" title="What's left in a typical month after bills and debt, before savings.">
         <div class="hero-lbl" data-i18n="Left this month">Left this month</div>
         <div class="hero-num" id="heroLeft"><span id="heroLeftVal">—</span><span class="ccySuffix hero-ccy"> kr</span></div>
         <div class="hh-why" data-i18n="What's left in a typical month after bills and debt, before savings.">What's left in a typical month after bills and debt, before savings.</div>
@@ -2238,6 +2239,7 @@ window.__bootFX=(function(){var done=false,MIN=0,FADE=200;
       <div class="desc" data-i18n="Log your pay each month and MRLN works out your low, typical and high.">Log your pay each month and MRLN works out your low, typical and high.</div>
       <div class="ih-strip status" id="incHistStrip"></div>
       <div class="ih-chart" id="incHistChart" data-i18n-skip></div>
+      <div id="incYearCmp" data-i18n-skip></div>
       <div class="note ih-manual" id="incHistManual" style="display:none;border-color:var(--cyan-dim);display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <span data-i18n="Set by hand. Your history takes over when you log next month.">Set by hand. Your history takes over when you log next month.</span>
         <button class="btn" id="incUseHistBtn" style="padding:6px 12px;font-size:13px">📈 <span data-i18n="Use my history">Use my history</span></button>
@@ -4258,6 +4260,7 @@ window.__bootFX=(function(){var done=false,MIN=0,FADE=200;
   // poisoned copy (ruling a213555 §G Stage-5: refusal guard on everything new here).
   function renderHomeCards(){
     try{ if(isNaN(__sys.token())) return; }catch(_){ return; }
+    renderBankNow();
     var set=function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
     var tot={kcal:0,p:0,c:0,f:0};
     try{ var d=todayKey();
@@ -5307,7 +5310,36 @@ window.__bootFX=(function(){var done=false,MIN=0,FADE=200;
     }
     return '<svg viewBox="0 0 '+totalW+' '+(H+17)+'" width="'+totalW+'" height="'+(H+17)+'" role="img" aria-label="'+esc(t('Monthly income'))+'">'+line+bars+lbls+'</svg>';
   }
+  /* Bank balance and month vs last year: both stay hidden until the user has that data. */
+  function renderBankNow(){
+    var w=document.getElementById('bankNow'); if(!w) return;
+    var b=MODEL&&MODEL.bank, a=b?Number(b.amt):NaN;
+    if(!isFinite(a)){ w.style.display='none'; return; }
+    document.getElementById('bankNowVal').textContent=fmt(__sys.token()*a);
+    document.getElementById('bankNowAsOf').textContent=t('As of')+' '+String(b.asOf||'').replace(/[^\d-]/g,'');
+    w.style.display='block';
+    if(!w._wired){ w._wired=true; w.addEventListener('click',function(){
+      var v=window.prompt(t('Available in your bank'),String(MODEL.bank.amt)); if(v==null) return;
+      var n=Number(String(v).replace(/\s/g,'').replace(',','.')); if(!isFinite(n)) return;
+      MODEL.bank={amt:n,asOf:new Date().toISOString().slice(0,10)}; renderBankNow(); autosave(); }); }
+  }
+  function renderYearCompare(){
+    var box=document.getElementById('incYearCmp'); if(!box) return;
+    var inc={},sp={};
+    incomeEntries().forEach(function(e){ inc[e.ym]=Number(e.amt)||0; });
+    (MODEL.spendLog||[]).forEach(function(e){ if(e&&ymValid(e.ym)) sp[e.ym]=Number(e.amt)||0; });
+    function prev(ym){ return (Number(ym.slice(0,4))-1)+ym.slice(4); }
+    function has(ym){ return inc[ym]!=null||sp[ym]!=null; }
+    var rows=Object.keys(Object.assign({},inc,sp)).filter(function(ym){ return has(prev(ym)); }).sort().reverse();
+    if(!rows.length){ box.innerHTML=''; return; }
+    function m(v){ return v==null?'—':esc(fmt(__sys.token()*v)); }
+    function delta(a,b){ if(a==null||!b) return ''; var d=Math.round((a-b)/b*100); return ' <span style="color:var(--txt-dim);font-size:12px">'+(d>0?'+':'')+d+'%</span>'; }
+    var th='text-align:right;padding:6px 8px;font-weight:600;color:var(--txt-dim);font-size:13px', td='text-align:right;padding:7px 8px;white-space:nowrap';
+    box.innerHTML='<h3 style="margin:18px 0 6px;font-size:15px">'+esc(t('Compared with last year'))+'</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="'+th+';text-align:left">'+esc(t('Month'))+'</th><th style="'+th+'">'+esc(t('Income'))+'</th><th style="'+th+'">'+esc(t('Last year'))+'</th><th style="'+th+'">'+esc(t('Spent'))+'</th><th style="'+th+'">'+esc(t('Last year'))+'</th></tr></thead><tbody>'+rows.map(function(ym){ var p=prev(ym);
+      return '<tr style="border-top:1px solid var(--line)"><td style="'+td+';text-align:left">'+esc(ymLabel(ym))+'</td><td style="'+td+'">'+m(inc[ym])+delta(inc[ym],inc[p])+'</td><td style="'+td+'">'+m(inc[p])+'</td><td style="'+td+'">'+m(sp[ym])+delta(sp[ym],sp[p])+'</td><td style="'+td+'">'+m(sp[p])+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  }
   function renderIncomeHistory(){
+    renderYearCompare();
     var strip=document.getElementById('incHistStrip'); if(!strip) return;   // panel present?
     var d=deriveIncome(), e=incomeEntries();
     var lo,ty,hi,mean;
