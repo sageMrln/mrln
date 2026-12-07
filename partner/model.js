@@ -19,7 +19,7 @@ const MRLN = (() => {
     cardPct: 0.015, cardFix: 1.8,   // ordinary EEA card (sales guide)
     empLoad: 0,           // 0.125 if agents are employees (holiday pay on commission)
     churn: 0.03,          // monthly cancellations after binding
-    pacifistCare: true,   // Pacifist agent does the small weekly updates himself (recommendation)
+    pacifistCare: true,   // updates run on MRLN's own tools, no paid time (sir 7 Dec: partners only sell)
   };
   const card = (amt, a) => amt * a.cardPct + a.cardFix;
   const svc = (con, a) => (con === 'pacifist' && a.pacifistCare ? 0 : a.serviceMin) / 60 * a.rate;
