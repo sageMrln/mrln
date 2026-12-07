@@ -212,7 +212,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
     h += `<tr><td><b>${n}</b></td><td class="r">${Math.round(R[11].customers)}</td><td class="r">${Math.round(R[23].customers)}</td><td class="r">${kr(profit(R[23]))}</td><td class="r">${kr(each(R[11]))}</td><td class="r"><b>${kr(each(R[23]))}</b></td><td class="r">${s ? `<b>${kr(s / k)}</b><div class="small">${kr(s)} i alt for ${k} sælgere</div>` : 'ingen sælgere'}</td></tr>`; }
   document.getElementById('cmp').innerHTML = h + '</tbody>';
 
-  const buildH = Object.keys(P).reduce((x, k) => x + mix[k] * P[k].buildH, 0);
+  const buildH = Object.keys(P).reduce((x, k) => x + (mix[k] || 0) * P[k].buildH, 0);
   let t = '<thead><tr><th></th><th class="r">Salg pr. md</th><th class="r">Byggetimer pr. md</th><th class="r">Opdateringstimer pr. md efter 1 år</th><th class="r">Opdateringstimer pr. md efter 2 år</th></tr></thead><tbody>';
   for (const [n, R] of rowsC) { const s = R[1].newSales;
     t += `<tr><td><b>${n}</b></td><td class="r">${s}</td><td class="r">${Math.round(s * buildH)} t</td><td class="r">${Math.round(R[11].customers * a.serviceMin / 60 * SPEED)} t</td><td class="r">${Math.round(R[23].customers * a.serviceMin / 60 * SPEED)} t</td></tr>`; }

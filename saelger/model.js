@@ -2,7 +2,7 @@ const MRLN = (() => {
   const PACKAGES = {
     basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12, pts: 0.5 },
     standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12, pts: 1 },
-    standard_lm: { name: 'Standard + Leadmotor', setup: 2995 + 995, month: 449 + 249, buildH: 1, binding: 12, pts: 1.5 },
+    leadmotor: { name: 'Leadmotor', setup: 995, month: 249, buildH: 0, binding: 12, pts: 0.5, addon: true },
     plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12, pts: 2 },
   };
   const CONTRACTS = {
@@ -25,7 +25,7 @@ const MRLN = (() => {
     const p = PACKAGES[pkg], c = CONTRACTS[con], rev = p.month;
     const agent = rev * c.m, load = agent * a.empLoad;
     const service = svc(con, a);
-    const keep = rev - agent - load - card(rev, a) - a.hostPerSite - service;
+    const keep = rev - agent - load - card(rev, a) - (p.addon ? 0 : a.hostPerSite + service);
     return { rev, agent, keep };
   }
   function perSetup(pkg, con, a = DEFAULTS) {
@@ -82,7 +82,7 @@ const MRLN = (() => {
           const p = PACKAGES[co.pkg];
           row.mrr += p.month * co.n; cust += co.n;
           rec += perMonth(co.pkg, ag.contract, a).agent * rate * co.n;
-          row.costs += (card(p.month, a) + a.hostPerSite + svc(ag.contract, a)) * co.n;
+          row.costs += (card(p.month, a) + (p.addon ? 0 : a.hostPerSite + svc(ag.contract, a))) * co.n;
         }
         row.commission += rec * (1 + a.empLoad);
         for (const tier of R.tiers) {
