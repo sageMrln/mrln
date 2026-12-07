@@ -1,0 +1,1 @@
+const BUILD = {pages: 10, minutes: 18};
