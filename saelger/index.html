@@ -75,6 +75,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
     <div class="tbl"><table id="goal"></table></div>
     <h3 style="margin:22px 0 12px"><span class="da">Hvor lang tid tager det?</span><span class="en">How long does it take?</span></h3>
     <div class="tbl"><table id="time"></table></div>
+    <div class="call green" style="margin-top:16px" id="hunt"></div>
     <p class="assume"><span class="da">Kunderne binder sig i 12 måneder, og én gang om året tjekker vi, at de er tilfredse. Regnet med at ca. 3 % siger op om måneden efter bindingen, og med 30 % Basis, 55 % Standard og 15 % Plus. Før skat.</span><span class="en">Customers commit for 12 months, and once a year we check they are happy. Calculated with about 3% cancelling each month after the commitment, and 30% Basis, 55% Standard, 15% Plus. Before tax.</span></p>
   </div></section>
   <section class="slide"><div class="wrap">
@@ -231,8 +232,11 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
       + row(T('Salg pr. måned, når din portefølje er bygget op', 'Sales per month once your portfolio is built'), p => Math.round(G / (p.act + p.pas * p.life)))
       + row(T('Kunder du har i porteføljen til den tid', 'Customers in your portfolio by then'), p => n0(G / (p.act + p.pas * p.life) * p.life)) + '</tbody>';
     const when = (c, n) => { const R = MRLN.simulate([{ name: 'Du', contract: c, perMonth: n, mix }], 180, a); const i = R.findIndex(r => r.agents[0].active + r.agents[0].passive >= G);
-      return i < 0 ? T('når det aldrig', 'never gets there') + `<div class="small">${T('højst', 'at most')} ${kr(R[179].agents[0].active + R[179].agents[0].passive)}</div>` : `${i + 1} ${T('mdr.', 'months')}<div class="small">${n * (i + 1)} ${T('salg i alt', 'sales in total')}</div>`; };
+      if (c === 'hunter') return `${kr(R[0].agents[0].active)} ${T('pr. md', 'a month')}<div class="small">${T('fra første måned, stiger til', 'from month one, rising to')} ${kr(R[23].agents[0].active + R[23].agents[0].passive)} ${T('efter 2 år', 'after 2 years')}</div>`;
+      return i < 0 ? T('når det aldrig', 'never gets there') : `${i + 1} ${T('mdr.', 'months')}<div class="small">${n * (i + 1)} ${T('salg i alt', 'sales in total')}</div>`; };
     $('time').innerHTML = th(T('Hvis du sælger fast', 'If you sell steadily')) + [5, 8, 10].map(n => `<tr><td>${n} ${T('salg om måneden', 'sales a month')}</td>` + K3.map(c => td(c, when(c, n))).join('') + '</tr>').join('') + '</tbody>';
+    const h1 = Math.ceil(G / per('hunter').act);
+    $('hunt').innerHTML = T(`<b>Hunter er bygget til penge nu.</b> Du får 90 % af opstarten, så hvert salg betaler med det samme. <b>${h1} salg om måneden giver 50.000 kr. fra første måned.</b>`, `<b>Hunter is built for money now.</b> You get 90% of the setup fee, so every sale pays at once. <b>${h1} sales a month give 50,000 kr. from month one.</b>`);
     document.getElementById('hint').textContent = T('← → piletaster · swipe på mobil', '← → arrow keys · swipe on mobile');
     document.getElementById('prev').textContent = T('Forrige', 'Back');
   }
