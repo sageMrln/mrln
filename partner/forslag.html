@@ -32,8 +32,8 @@ html,body{height:100%;overflow:hidden}
 svg.ch{width:100%;height:auto;display:block;background:var(--bg2);border-radius:20px}
 svg.ch text{font:11px Inter,Arial,sans-serif;fill:#555}
 .who{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 22px}
-.who span{border:1px solid #000;border-radius:20px;padding:5px 14px;font-size:14px;font-weight:600}
-.who span.p{border-style:dashed}
+.who > span{border:1px solid #000;border-radius:20px;padding:5px 14px;font-size:14px;font-weight:600}
+.who > span.p{border-style:dashed}
 ol.plan{list-style:none;counter-reset:n;display:grid;gap:12px;max-width:900px}
 ol.plan li{counter-increment:n;background:var(--card);border-radius:20px;padding:18px 20px 18px 66px;position:relative}
 ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font:700 14px var(--disp)}
@@ -42,126 +42,129 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
 </head>
 <body>
 <div class="deck">
-  <div class="top"><span class="logo">MRLN</span><span class="pos" id="pos">1 / 12</span></div>
+  <div class="top"><span class="logo">MRLN</span><span class="pos" id="pos">1 / 12</span><div class="lang"><button data-l="da">DA</button><button data-l="en">EN</button></div></div>
   <div class="bar2"><i id="prog"></i></div>
   <div class="stage" id="stage">
 
   <section class="slide cover"><div class="wrap">
-    <div class="kick">Til Hussi, fra Miradi · 7. december 2026</div>
-    <h1>MRLN.<br>Hvorfor vi skal starte det her sammen.</h1>
-    <p class="lead">Et forslag på 12 sider. Først idéen, så hvad det kan give os to alene, og hvad der sker, når vi får 2-3 sælgere med. Til sidst risikoen og det, vi skal blive enige om.</p>
-    <p class="small">Brug piletasterne eller knapperne nederst.</p>
+    <div class="kick"><span class="da">Til Hussi, fra Miradi · 7. december 2026</span><span class="en">To Hussi, from Miradi · 7 December 2026</span></div>
+    <h1>MRLN.<br><span class="da">Hvorfor vi skal starte det her sammen.</span><span class="en">Why we should start this together.</span></h1>
+    <p class="lead"><span class="da">Et forslag på 12 sider. Først idéen, så hvad det kan give os to alene, og hvad der sker, når vi får 2-3 sælgere med. Til sidst risikoen og det, vi skal blive enige om.</span><span class="en">A 12-page proposal. First the idea, then what it can give the two of us alone, and what happens when 2-3 sellers join. Finally the risks and what we need to agree on.</span></p>
+    <p class="small"><span class="da">Brug piletasterne eller knapperne nederst.</span><span class="en">Use the arrow keys or the buttons at the bottom.</span></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">1 · Idéen</div>
-    <h2>Vi laver hjemmesider til lokale virksomheder, og de betaler os hver måned.</h2>
-    <p class="lead">Kunden betaler en lav opstart og en fast månedspris. Hosting, sikkerhed og opdateringer er med. Vi sælger ikke en side én gang; vi sælger et abonnement, der bliver ved med at betale.</p>
+    <div class="kick"><span class="da">1 · Idéen</span><span class="en">1 · The idea</span></div>
+    <h2><span class="da">Vi laver hjemmesider til lokale virksomheder, og de betaler os hver måned.</span><span class="en">We build websites for local businesses, and they pay us every month.</span></h2>
+    <p class="lead"><span class="da">Kunden betaler en lav opstart og en fast månedspris. Hosting, sikkerhed og opdateringer er med. Vi sælger ikke en side én gang; vi sælger et abonnement, der bliver ved med at betale.</span><span class="en">The customer pays a low setup fee and a fixed monthly price. Hosting, security and updates are included. We do not sell a site once; we sell a subscription that keeps paying.</span></p>
     <div class="two">
-      <div class="card"><h3>Et bureau</h3><p class="small">Tager typisk 15.000-40.000 kr. for en ny side. Kunden betaler alt på én gang, og bureauet skal finde en ny kunde i morgen.</p></div>
-      <div class="card"><h3>MRLN</h3><p class="small">Lav opstart, fast pris hver måned. Hver kunde, vi får, lægger sig oven på de kunder, vi allerede har.</p></div>
+      <div class="card"><h3><span class="da">Et bureau</span><span class="en">An agency</span></h3><p class="small"><span class="da">Tager typisk 15.000-40.000 kr. for en ny side. Kunden betaler alt på én gang, og bureauet skal finde en ny kunde i morgen.</span><span class="en">Typically charges 15,000-40,000 kr. for a new site. The customer pays everything at once, and the agency has to find a new customer tomorrow.</span></p></div>
+      <div class="card"><h3>MRLN</h3><p class="small"><span class="da">Lav opstart, fast pris hver måned. Hver kunde, vi får, lægger sig oven på de kunder, vi allerede har.</span><span class="en">Low setup, fixed price every month. Every customer we win stacks on top of the customers we already have.</span></p></div>
     </div>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">2 · Det, vi sælger</div>
-    <h2>Tre pakker. Alt inklusive.</h2>
+    <div class="kick"><span class="da">2 · Det, vi sælger</span><span class="en">2 · What we sell</span></div>
+    <h2><span class="da">Tre pakker. Alt inklusive.</span><span class="en">Three packages. All inclusive.</span></h2>
     <div class="grid g3" id="pk"></div>
-    <p class="assume">Priser uden moms, fra MRLN's sælgerguide.</p>
+    <p class="assume" id="pkn"></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">3 · Derfor virker det</div>
-    <h2>Den månedlige betaling hober sig op.</h2>
-    <p class="lead">Hver måned kommer der nye kunder til, og de gamle bliver ved med at betale. Efter bindingsperioden siger ca. 3 % op om måneden. Resten bliver.</p>
+    <div class="kick"><span class="da">3 · Derfor virker det</span><span class="en">3 · Why it works</span></div>
+    <h2><span class="da">Den månedlige betaling hober sig op.</span><span class="en">The monthly payments pile up.</span></h2>
+    <p class="lead"><span class="da">Hver måned kommer der nye kunder til, og de gamle bliver ved med at betale. Efter bindingsperioden siger ca. 3 % op om måneden. Resten bliver.</span><span class="en">Every month new customers join, and the old ones keep paying. After the commitment period about 3% cancel each month. The rest stay.</span></p>
     <div class="stats" id="why"></div>
     <svg class="ch" id="c0" viewBox="0 0 1000 300"></svg>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">4 · Eksempel A</div>
-    <h2>Kun os to.</h2>
-    <div class="who"><span>Miradi · 2 salg om måneden</span><span>Hussi · 2 salg om måneden</span></div>
+    <div class="kick"><span class="da">4 · Eksempel A</span><span class="en">4 · Example A</span></div>
+    <h2><span class="da">Kun os to.</span><span class="en">Just the two of us.</span></h2>
+    <div class="who"><span>Miradi · <span class="da">2 salg om måneden</span><span class="en">2 sales a month</span></span><span>Hussi · <span class="da">2 salg om måneden</span><span class="en">2 sales a month</span></span></div>
     <div class="stats" id="sA"></div>
     <svg class="ch" id="cA" viewBox="0 0 1000 300"></svg>
     <p class="assume" id="aA"></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">5 · Eksempel B</div>
-    <h2>Os to + 3 sælgere, der ringer.</h2>
-    <div class="who"><span>Miradi · 2/md</span><span>Hussi · 2/md</span><span class="p">Sælger 1 · 3/md</span><span class="p">Sælger 2 · 3/md</span><span class="p">Sælger 3 · 3/md</span></div>
+    <div class="kick"><span class="da">5 · Eksempel B</span><span class="en">5 · Example B</span></div>
+    <h2><span class="da">Os to + 3 sælgere, der ringer.</span><span class="en">The two of us + 3 sellers who call.</span></h2>
+    <div class="who" id="whoB"></div>
     <div class="stats" id="sB"></div>
     <svg class="ch" id="cB" viewBox="0 0 1000 300"></svg>
-    <p class="assume">Sælgerne er på Hybrid 50/50: halvdelen af opstarten og halvdelen af månedsprisen på deres egne kunder. Det er betalt i tallene ovenfor.</p>
+    <p class="assume"><span class="da">Sælgerne er på Hybrid 50/50: halvdelen af opstarten og halvdelen af månedsprisen på deres egne kunder. Det er betalt i tallene ovenfor.</span><span class="en">The sellers are on Hybrid 50/50: half the setup fee and half the monthly price on their own customers. That is already paid in the figures above.</span></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">6 · Side om side</div>
-    <h2>Hvad sælgerne gør ved tallene.</h2>
+    <div class="kick"><span class="da">6 · Side om side</span><span class="en">6 · Side by side</span></div>
+    <h2><span class="da">Hvad sælgerne gør ved tallene.</span><span class="en">What the sellers do to the numbers.</span></h2>
     <div class="tbl"><table id="cmp"></table></div>
-    <p class="assume">Overskuddet er det, der er tilbage, når sælgerne er betalt, og kortgebyrer, drift og <span class="fast"></span> er trukket fra. Hver af os to får 40 % af overskuddet; de sidste 20 % bliver i firmaet. Alt er før skat.</p>
+    <p class="assume"><span class="da">Overskuddet er det, der er tilbage, når sælgerne er betalt, og kortgebyrer, drift og <span class="fast"></span> er trukket fra. Hver af os to får 40 % af overskuddet; de sidste 20 % bliver i firmaet. Alt er før skat.</span><span class="en">Profit is what is left once the sellers are paid and card fees, running costs and <span class="fast"></span> are deducted. Each of us gets 40% of the profit; the last 20% stays in the company. Everything is before tax.</span></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">7 · Hvad det kræver af os</div>
-    <h2>Pengene er der. Tiden er det, vi skal løse.</h2>
-    <p class="lead">Tallene regner vores egen tid som gratis. Det er den ikke. En side tager ca. 1 time i alt med kundens feedback, fordelt over den tid kunden har brug for. Opdateringstimerne er halveret, fordi Raphael laver dem.</p>
+    <div class="kick"><span class="da">7 · Hvad det kræver af os</span><span class="en">7 · What it takes from us</span></div>
+    <h2><span class="da">Pengene er der. Tiden er det, vi skal løse.</span><span class="en">The money is there. Time is what we must solve.</span></h2>
+    <p class="lead"><span class="da">Tallene regner vores egen tid som gratis. Det er den ikke. En side tager ca. 1 time i alt med kundens feedback, fordelt over den tid kunden har brug for. Opdateringstimerne er halveret, fordi Raphael laver dem.</span><span class="en">The figures count our own time as free. It is not. A site takes about 1 hour in total including the customer's feedback, spread over however long the customer needs. Update hours are halved because Raphael does them.</span></p>
     <div class="tbl"><table id="hrs"></table></div>
-    <div class="call green" style="margin-top:22px"><b>Planen:</b> Hver slags opdatering laver vi i hånden 1-3 gange. Derefter bliver den et værktøj, der kører af sig selv uden betalt tid. Raphael bygger sider og værktøjer, så timerne falder, mens kunderne stiger.</div>
+    <div class="call green" style="margin-top:22px"><span class="da"><b>Planen:</b> Hver slags opdatering laver vi i hånden 1-3 gange. Derefter bliver den et værktøj, der kører af sig selv uden betalt tid. Raphael bygger sider og værktøjer, så timerne falder, mens kunderne stiger.</span><span class="en"><b>The plan:</b> We do each kind of update by hand 1-3 times. After that it becomes a tool that runs by itself with no paid time. Raphael builds sites and tools, so the hours fall while the customers rise.</span></div>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">8 · Sælgerne</div>
-    <h2>Sælgerne ringer og passer kunden. Vi gør resten.</h2>
+    <div class="kick"><span class="da">8 · Sælgerne</span><span class="en">8 · The sellers</span></div>
+    <h2><span class="da">Sælgerne ringer og passer kunden. Vi gør resten.</span><span class="en">The sellers call and look after the customer. We do the rest.</span></h2>
     <div class="grid g3">
-      <div class="card"><h3>Hunter</h3><div class="price">90/10</div><p class="small">90 % af opstarten, 10 % hver måned. Til den, der vil have penge nu.</p></div>
-      <div class="card hl"><span class="tag">Anbefalet</span><h3>Hybrid</h3><div class="price">50/50</div><p class="small">Halvdelen nu, halvdelen hver måned. Den ærlige midte.</p></div>
-      <div class="card"><h3>Pacifist</h3><div class="price">25/75</div><p class="small">25 % af opstarten, 75 % hver måned. Til den, der bygger en stor fast indkomst.</p></div>
+      <div class="card"><h3>Hunter</h3><div class="price">90/10</div><p class="small"><span class="da">90 % af opstarten, 10 % hver måned. Til den, der vil have penge nu.</span><span class="en">90% of the setup fee, 10% every month. For someone who wants money now.</span></p></div>
+      <div class="card hl"><span class="tag"><span class="da">Anbefalet</span><span class="en">Recommended</span></span><h3>Hybrid</h3><div class="price">50/50</div><p class="small"><span class="da">Halvdelen nu, halvdelen hver måned. Den ærlige midte.</span><span class="en">Half now, half every month. The honest middle.</span></p></div>
+      <div class="card"><h3>Pacifist</h3><div class="price">25/75</div><p class="small"><span class="da">25 % af opstarten, 75 % hver måned. Til den, der bygger en stor fast indkomst.</span><span class="en">25% of the setup fee, 75% every month. For someone building a large steady income.</span></p></div>
     </div>
-    <p class="assume">Sælgerne bygger ikke hjemmesider. De finder kunden og sender deres ønsker videre. Alt teknisk og alle opdateringer ligger hos MRLN.</p>
+    <p class="assume"><span class="da">Sælgerne bygger ikke hjemmesider. De finder kunden og sender deres ønsker videre. Alt teknisk og alle opdateringer ligger hos MRLN.</span><span class="en">The sellers do not build websites. They find the customer and pass on their wishes. Everything technical and every update sits with MRLN.</span></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">9 · Det kan gå galt</div>
-    <h2>Det, vi ikke ved endnu.</h2>
+    <div class="kick"><span class="da">9 · Det kan gå galt</span><span class="en">9 · What can go wrong</span></div>
+    <h2><span class="da">Det, vi ikke ved endnu.</span><span class="en">What we do not know yet.</span></h2>
     <div class="grid g2">
-      <div class="card"><h3>Hvor meget vi sælger</h3><p class="small">2 salg om måneden til os og 3 til hver sælger er et gæt. Vi måler det i de første 60 dage og regner om.</p></div>
-      <div class="card"><h3>Hvor mange der bliver</h3><p class="small">3 % opsigelser om måneden er en antagelse. Bliver det 6 %, har vi os to ca. 64 kunder efter 2 år i stedet for 76.</p></div>
-      <div class="card"><h3>Vores tid</h3><p class="small">Uden værktøjer bliver opdateringer en deltidsstilling. Det er derfor, værktøjerne kommer først.</p></div>
-      <div class="card"><h3>Papirerne</h3><p class="small">To ejere kræver et ApS eller I/S. Moms ved 50.000 kr. i omsætning. Sælgere som freelancere, med en aftale en advokat har set.</p></div>
+      <div class="card"><h3><span class="da">Hvor meget vi sælger</span><span class="en">How much we sell</span></h3><p class="small"><span class="da">2 salg om måneden til os og 3 til hver sælger er et gæt. Vi måler det i de første 60 dage og regner om.</span><span class="en">2 sales a month for us and 3 for each seller is a guess. We measure it in the first 60 days and recalculate.</span></p></div>
+      <div class="card"><h3><span class="da">Hvor mange der bliver</span><span class="en">How many stay</span></h3><p class="small"><span class="da">3 % opsigelser om måneden er en antagelse. Bliver det 6 %, har vi os to ca. 64 kunder efter 2 år i stedet for 76.</span><span class="en">3% cancellations a month is an assumption. If it is 6%, the two of us have about 64 customers after 2 years instead of 76.</span></p></div>
+      <div class="card"><h3><span class="da">Vores tid</span><span class="en">Our time</span></h3><p class="small"><span class="da">Uden værktøjer bliver opdateringer en deltidsstilling. Det er derfor, værktøjerne kommer først.</span><span class="en">Without tools, updates become a part-time job. That is why the tools come first.</span></p></div>
+      <div class="card"><h3><span class="da">Papirerne</span><span class="en">The paperwork</span></h3><p class="small"><span class="da">To ejere kræver et ApS eller I/S. Moms ved 50.000 kr. i omsætning. Sælgere som freelancere, med en aftale en advokat har set.</span><span class="en">Two owners need an ApS or I/S. VAT from 50,000 kr. turnover. Sellers as freelancers, with an agreement a lawyer has checked.</span></p></div>
     </div>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">10 · Hvorfor nu, og hvorfor os</div>
-    <h2>Vi har allerede det, der er svært.</h2>
+    <div class="kick"><span class="da">10 · Hvorfor nu, og hvorfor os</span><span class="en">10 · Why now, and why us</span></div>
+    <h2><span class="da">Vi har allerede det, der er svært.</span><span class="en">We already have the hard part.</span></h2>
     <div class="grid g3">
-      <div class="card"><h3>Hurtig levering</h3><p class="small">Hele partnersitet, 10 sider på to sprog med live-beregninger, blev bygget på 18 minutter. Det er det, vi sælger: hurtigt og billigt at levere.</p></div>
-      <div class="card"><h3>Lav drift</h3><p class="small">100 kørende sider koster under 500 kr. om måneden i drift.</p></div>
-      <div class="card"><h3>To ejere</h3><p class="small">Én bygger og driver maskinen. Én sælger og leder sælgerne. Sammen dækker vi begge halvdele.</p></div>
+      <div class="card"><h3><span class="da">Hurtig levering</span><span class="en">Fast delivery</span></h3><p class="small"><span class="da">Hele partnersitet, 10 sider på to sprog med live-beregninger, blev bygget på 18 minutter. Det er det, vi sælger: hurtigt og billigt at levere.</span><span class="en">The whole partner site, 10 pages in two languages with live calculations, was built in 18 minutes. That is what we sell: fast and cheap to deliver.</span></p></div>
+      <div class="card"><h3><span class="da">Lav drift</span><span class="en">Low running costs</span></h3><p class="small"><span class="da">100 kørende sider koster under 500 kr. om måneden i drift.</span><span class="en">100 live sites cost under 500 kr. a month to run.</span></p></div>
+      <div class="card"><h3><span class="da">To ejere</span><span class="en">Two owners</span></h3><p class="small"><span class="da">Én bygger og driver maskinen. Én sælger og leder sælgerne. Sammen dækker vi begge halvdele.</span><span class="en">One builds and runs the machine. One sells and leads the sellers. Together we cover both halves.</span></p></div>
     </div>
   </div></section>
 
   <section class="slide cover"><div class="wrap">
-    <div class="kick">11 · Det, vi skal blive enige om</div>
-    <h2>Forslaget, Hussi.</h2>
+    <div class="kick"><span class="da">11 · Det, vi skal blive enige om</span><span class="en">11 · What we need to agree on</span></div>
+    <h2><span class="da">Forslaget, Hussi.</span><span class="en">The proposal, Hussi.</span></h2>
     <ol class="plan">
-      <li><b>Vi ejer MRLN 50/50</b> i et ApS.</li>
-      <li><b>De første 60 dage sælger vi selv</b>, så vi kender de rigtige tal, før vi henter sælgere.</li>
-      <li><b>Derefter 2-3 sælgere</b> på Hybrid 50/50.</li>
-      <li><b>20 % af overskuddet bliver i firmaet</b>; resten deler vi lige.</li>
-      <li><b>Vi tjekker tallene hver måned</b> mod det, dette forslag lover.</li>
+      <li><span class="da"><b>Vi ejer MRLN 50/50</b> i et ApS.</span><span class="en"><b>We own MRLN 50/50</b> in an ApS.</span></li>
+      <li><span class="da"><b>De første 60 dage sælger vi selv</b>, så vi kender de rigtige tal, før vi henter sælgere.</span><span class="en"><b>For the first 60 days we sell ourselves</b>, so we know the real numbers before we bring in sellers.</span></li>
+      <li><span class="da"><b>Derefter 2-3 sælgere</b> på Hybrid 50/50.</span><span class="en"><b>Then 2-3 sellers</b> on Hybrid 50/50.</span></li>
+      <li><span class="da"><b>20 % af overskuddet bliver i firmaet</b>; resten deler vi lige.</span><span class="en"><b>20% of the profit stays in the company</b>; we split the rest equally.</span></li>
+      <li><span class="da"><b>Vi tjekker tallene hver måned</b> mod det, dette forslag lover.</span><span class="en"><b>We check the numbers every month</b> against what this proposal promises.</span></li>
     </ol>
-    <p style="margin-top:28px"><a class="btn" href="index.html">Se hele regnestykket</a> &nbsp; <a class="btn ghost" href="simulator.html">Prøv simulatoren</a></p>
+    <p style="margin-top:28px"><a class="btn" href="index.html"><span class="da">Se hele regnestykket</span><span class="en">See the full calculation</span></a> &nbsp; <a class="btn ghost" href="simulator.html"><span class="da">Prøv simulatoren</span><span class="en">Try the simulator</span></a></p>
   </div></section>
 
   </div>
-  <div class="foot"><span class="hint">← → piletaster · swipe på mobil</span><button class="btn ghost" id="prev">Forrige</button><button class="btn" id="next">Næste</button></div>
+  <div class="foot"><span class="hint"><span class="da">← → piletaster · swipe på mobil</span><span class="en">← → arrow keys · swipe on mobile</span></span><button class="btn ghost" id="prev"><span class="da">Forrige</span><span class="en">Back</span></button><button class="btn" id="next"></button></div>
 </div>
 <script src="model.js"></script>
+<script src="app.js"></script>
 <script>
 (() => {
+  // both languages are rendered; style.css hides the inactive one (html.da / html.en)
+  const D = (da, en) => `<span class="da">${da}</span><span class="en">${en}</span>`;
   const kr = v => Math.round(v).toLocaleString('da-DK') + ' kr.';
   const P = MRLN.PACKAGES, mix = { basis: 0.3, standard: 0.55, plus: 0.15 };
   MRLN.CONTRACTS.owner = { name: 'Ejer', s: 0, m: 0 };              // owners sell for themselves: no commission paid out
@@ -172,50 +175,67 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   const sellers = (k, n) => [...Array(k).keys()].map(i => ({ name: 'Sælger ' + (i + 1), contract: 'hybrid', perMonth: n, mix }));
   const run = ags => MRLN.simulate(ags, MONTHS, a);
   const A = run(own(2)), B2 = run([...own(2), ...sellers(2, 3)]), B = run([...own(2), ...sellers(3, 3)]);
-  const FASTTXT = `${kr(FIXED)} i faste udgifter om måneden (heraf ${kr(CLAUDE)} til Claude Ultra, der holder Raphael kørende)`;
-  document.querySelectorAll('.fast').forEach(e => e.textContent = FASTTXT);
+  const FAST = [`${kr(FIXED)} i faste udgifter om måneden (heraf ${kr(CLAUDE)} til Claude Ultra, der holder Raphael kørende)`,
+                `${kr(FIXED)} in fixed costs a month (of which ${kr(CLAUDE)} for Claude Ultra, which keeps Raphael running)`];
+  document.querySelectorAll('.da .fast').forEach(e => e.textContent = FAST[0]);
+  document.querySelectorAll('.en .fast').forEach(e => e.textContent = FAST[1]);
   const profit = r => r.contribution - FIXED, each = r => Math.max(0, profit(r)) * (1 - RETAIN) / 2;
   const card = (v, l, s) => `<div class="card"><div class="num">${v}</div><div class="small">${l}</div>${s ? `<div class="small">${s}</div>` : ''}</div>`;
+  const setTitle = () => document.title = T('MRLN · Forslag til Hussi', 'MRLN · Proposal for Hussi');
+  setTitle(); document.addEventListener('langchange', setTitle);
 
-  document.getElementById('pk').innerHTML = Object.values(P).map(p => `<div class="card${p.name === 'Standard' ? ' hl' : ''}">${p.name === 'Standard' ? '<span class="tag">Anbefalet</span>' : ''}<h3>${p.name}</h3><div class="price">${p.month.toLocaleString('da-DK')} kr.<small> / md</small></div><p class="small">+ ${p.setup.toLocaleString('da-DK')} kr. i opstart · ${p.binding} mdr. binding</p></div>`).join('');
+  const pk = Object.values(P).filter(p => !p.addon);                // Leadmotor is an add-on, not a fourth package
+  document.getElementById('pk').innerHTML = pk.map(p => `<div class="card${p.name === 'Standard' ? ' hl' : ''}">${p.name === 'Standard' ? `<span class="tag">${D('Anbefalet', 'Recommended')}</span>` : ''}<h3>${p.name}</h3><div class="price">${p.month.toLocaleString('da-DK')} kr.<small> / ${D('md', 'mo')}</small></div><p class="small">+ ${p.setup.toLocaleString('da-DK')} kr. ${D('i opstart · ' + p.binding + ' mdr. binding', 'setup · ' + p.binding + '-month commitment')}</p></div>`).join('');
+  const L = P.leadmotor;
+  document.getElementById('pkn').innerHTML = D(`Priser uden moms, fra MRLN's sælgerguide. Leadmotor (${kr(L.setup)} + ${kr(L.month)}/md) er et tillæg til Basis eller Standard og er med i Plus.`,
+                                               `Prices excluding VAT, from MRLN's seller guide. Leadmotor (${kr(L.setup)} + ${kr(L.month)}/mo) is an add-on to Basis or Standard and is included in Plus.`);
+  document.getElementById('whoB').innerHTML = `<span>Miradi · 2/${D('md', 'mo')}</span><span>Hussi · 2/${D('md', 'mo')}</span>` + [1, 2, 3].map(k => `<span class="p">${D('Sælger', 'Seller')} ${k} · 3/${D('md', 'mo')}</span>`).join('');
 
+  // SVG text in both languages: t is a string or [da, en]
+  const tx = (x, y, anchor, t, style = '') => (Array.isArray(t) ? [['da', t[0]], ['en', t[1]]] : [['', t]])
+    .map(([c, s]) => `<text${c ? ` class="${c}"` : ''} x="${x}" y="${y}" text-anchor="${anchor}"${style ? ` style="${style}"` : ''}>${s}</text>`).join('');
   function chart(id, series, labels) {
     const el = document.getElementById(id), W = 1000, H = 300, l = 70, r = 20, t = 24, b = 34;
     const all = series.flatMap(s => s.data), max = Math.max(...all) * 1.1 || 1, min = Math.min(0, ...all);
     const x = i => l + i * (W - l - r) / (labels.length - 1), y = v => t + (H - t - b) * (1 - (v - min) / (max - min));
     let g = '';
-    for (let k = 0; k <= 4; k++) { const v = min + (max - min) * k / 4; g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e3e3"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v / 1000)}k</text>`; }
-    labels.forEach((s, i) => { if (i % 3 === 2) g += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${s}</text>`; });
+    for (let k = 0; k <= 4; k++) { const v = min + (max - min) * k / 4; g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e3e3"/>` + tx(l - 8, y(v) + 4, 'end', Math.round(v / 1000) + 'k'); }
+    labels.forEach((s, i) => { if (i % 3 === 2) g += tx(x(i), H - 10, 'middle', s); });
     series.forEach((s, j) => { g += `<path d="${s.data.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round"/>`
-      + `<circle cx="${l + 14 + j * 230}" cy="12" r="5" fill="${s.color}"/><text x="${l + 24 + j * 230}" y="16" style="font-weight:600;fill:#000">${s.name}</text>`; });
+      + `<circle cx="${l + 14 + j * 230}" cy="12" r="5" fill="${s.color}"/>` + tx(l + 24 + j * 230, 16, 'start', s.name, 'font-weight:600;fill:#000'); });
     el.innerHTML = g;
   }
-  const lab = A.map(r => 'md ' + (r.t + 1));
+  const lab = A.map(r => ['md ' + (r.t + 1), 'mo ' + (r.t + 1)]);
 
   const mrrA = A.map(r => r.mrr);
-  document.getElementById('why').innerHTML = card(kr(A[11].mrr), 'fast omsætning pr. md efter 1 år', 'kun os to') + card(kr(A[23].mrr), 'efter 2 år', '') + card(Math.round(A[23].customers), 'betalende kunder efter 2 år', '') + card('3 %', 'opsigelser pr. md efter binding', 'antagelse');
-  chart('c0', [{ name: 'Fast månedlig omsætning (os to)', color: '#000', data: mrrA }], lab);
+  document.getElementById('why').innerHTML = card(kr(A[11].mrr), D('fast omsætning pr. md efter 1 år', 'steady revenue a month after 1 year'), D('kun os to', 'just the two of us'))
+    + card(kr(A[23].mrr), D('efter 2 år', 'after 2 years'), '') + card(Math.round(A[23].customers), D('betalende kunder efter 2 år', 'paying customers after 2 years'), '')
+    + card('3 %', D('opsigelser pr. md efter binding', 'cancellations a month after the commitment'), D('antagelse', 'assumption'));
+  chart('c0', [{ name: ['Fast månedlig omsætning (os to)', 'Steady monthly revenue (the two of us)'], color: '#000', data: mrrA }], lab);
 
-  const stats = (rows, extra) => card(Math.round(rows[11].customers), 'kunder efter 12 mdr.', Math.round(rows[23].customers) + ' efter 24 mdr.')
-    + card(kr(rows[11].mrr), 'fast omsætning pr. md efter 12 mdr.', kr(rows[23].mrr) + ' efter 24 mdr.')
-    + card(kr(each(rows[11])), 'hver af os hæver pr. md efter 12 mdr.', kr(each(rows[23])) + ' efter 24 mdr. · før skat')
-    + card(kr(rows.slice(0, 12).reduce((x, r) => x + profit(r), 0)), 'overskud første år', extra);
-  document.getElementById('sA').innerHTML = stats(A, 'før skat');
-  document.getElementById('sB').innerHTML = stats(B, 'efter sælgernes provision');
-  chart('cA', [{ name: 'Overskud pr. md', color: '#000', data: A.map(profit) }, { name: 'Hver af os hæver', color: '#006bea', data: A.map(each) }], lab);
-  chart('cB', [{ name: 'Overskud pr. md', color: '#000', data: B.map(profit) }, { name: 'Hver af os hæver', color: '#006bea', data: B.map(each) }, { name: 'Os to alene (hæver)', color: '#bbb', data: A.map(each) }], lab);
-  document.getElementById('aA').textContent = 'Antagelser: 30 % Basis, 55 % Standard, 15 % Plus. 3 % opsigelser om måneden efter binding. ' + FASTTXT + '. Vi bygger og opdaterer selv, så vores tid er ikke regnet som udgift (se side 7).';
+  const stats = (rows, extra) => card(Math.round(rows[11].customers), D('kunder efter 12 mdr.', 'customers after 12 months'), Math.round(rows[23].customers) + D(' efter 24 mdr.', ' after 24 months'))
+    + card(kr(rows[11].mrr), D('fast omsætning pr. md efter 12 mdr.', 'steady revenue a month after 12 months'), kr(rows[23].mrr) + D(' efter 24 mdr.', ' after 24 months'))
+    + card(kr(each(rows[11])), D('hver af os hæver pr. md efter 12 mdr.', 'each of us draws a month after 12 months'), kr(each(rows[23])) + D(' efter 24 mdr. · før skat', ' after 24 months · before tax'))
+    + card(kr(rows.slice(0, 12).reduce((x, r) => x + profit(r), 0)), D('overskud første år', 'profit in the first year'), extra);
+  document.getElementById('sA').innerHTML = stats(A, D('før skat', 'before tax'));
+  document.getElementById('sB').innerHTML = stats(B, D('efter sælgernes provision', 'after the sellers\' commission'));
+  const PR = ['Overskud pr. md', 'Profit a month'], EA = ['Hver af os hæver', 'Each of us draws'];
+  chart('cA', [{ name: PR, color: '#000', data: A.map(profit) }, { name: EA, color: '#006bea', data: A.map(each) }], lab);
+  chart('cB', [{ name: PR, color: '#000', data: B.map(profit) }, { name: EA, color: '#006bea', data: B.map(each) }, { name: ['Os to alene (hæver)', 'The two of us alone (draw)'], color: '#bbb', data: A.map(each) }], lab);
+  document.getElementById('aA').innerHTML = D('Antagelser: 30 % Basis, 55 % Standard, 15 % Plus. 3 % opsigelser om måneden efter binding. ' + FAST[0] + '. Vi bygger og opdaterer selv, så vores tid er ikke regnet som udgift (se side 7).',
+                                              'Assumptions: 30% Basis, 55% Standard, 15% Plus. 3% cancellations a month after the commitment. ' + FAST[1] + '. We build and update ourselves, so our time is not counted as a cost (see page 7).');
 
-  const rowsC = [['Os to', A], ['Os to + 2 sælgere', B2], ['Os to + 3 sælgere', B]];
-  let h = '<thead><tr><th></th><th class="r">Kunder efter 1 år</th><th class="r">Kunder efter 2 år</th><th class="r">Firmaets overskud pr. md efter 2 år</th><th class="r">Hver af os to får pr. md efter 1 år</th><th class="r">Hver af os to får pr. md efter 2 år</th><th class="r">Hver sælger får pr. md efter 2 år</th></tr></thead><tbody>';
+  const rowsC = [[D('Os to', 'The two of us'), A], [D('Os to + 2 sælgere', 'The two of us + 2 sellers'), B2], [D('Os to + 3 sælgere', 'The two of us + 3 sellers'), B]];
+  let h = `<thead><tr><th></th><th class="r">${D('Kunder efter 1 år', 'Customers after 1 year')}</th><th class="r">${D('Kunder efter 2 år', 'Customers after 2 years')}</th><th class="r">${D('Firmaets overskud pr. md efter 2 år', 'Company profit a month after 2 years')}</th><th class="r">${D('Hver af os to får pr. md efter 1 år', 'Each of us gets a month after 1 year')}</th><th class="r">${D('Hver af os to får pr. md efter 2 år', 'Each of us gets a month after 2 years')}</th><th class="r">${D('Hver sælger får pr. md efter 2 år', 'Each seller gets a month after 2 years')}</th></tr></thead><tbody>`;
   for (const [n, R] of rowsC) { const sel = R[23].agents.filter(g => g.contract !== 'owner'), k = sel.length, s = sel.reduce((x, g) => x + g.active + g.passive, 0);
-    h += `<tr><td><b>${n}</b></td><td class="r">${Math.round(R[11].customers)}</td><td class="r">${Math.round(R[23].customers)}</td><td class="r">${kr(profit(R[23]))}</td><td class="r">${kr(each(R[11]))}</td><td class="r"><b>${kr(each(R[23]))}</b></td><td class="r">${s ? `<b>${kr(s / k)}</b><div class="small">${kr(s)} i alt for ${k} sælgere</div>` : 'ingen sælgere'}</td></tr>`; }
+    h += `<tr><td><b>${n}</b></td><td class="r">${Math.round(R[11].customers)}</td><td class="r">${Math.round(R[23].customers)}</td><td class="r">${kr(profit(R[23]))}</td><td class="r">${kr(each(R[11]))}</td><td class="r"><b>${kr(each(R[23]))}</b></td><td class="r">${s ? `<b>${kr(s / k)}</b><div class="small">${D(`${kr(s)} i alt for ${k} sælgere`, `${kr(s)} in total for ${k} sellers`)}</div>` : D('ingen sælgere', 'no sellers')}</td></tr>`; }
   document.getElementById('cmp').innerHTML = h + '</tbody>';
 
   const buildH = Object.keys(P).reduce((x, k) => x + (mix[k] || 0) * P[k].buildH, 0);
-  let t = '<thead><tr><th></th><th class="r">Salg pr. md</th><th class="r">Byggetimer pr. md</th><th class="r">Opdateringstimer pr. md efter 1 år</th><th class="r">Opdateringstimer pr. md efter 2 år</th></tr></thead><tbody>';
+  const hr = D('t', 'h');
+  let t = `<thead><tr><th></th><th class="r">${D('Salg pr. md', 'Sales a month')}</th><th class="r">${D('Byggetimer pr. md', 'Build hours a month')}</th><th class="r">${D('Opdateringstimer pr. md efter 1 år', 'Update hours a month after 1 year')}</th><th class="r">${D('Opdateringstimer pr. md efter 2 år', 'Update hours a month after 2 years')}</th></tr></thead><tbody>`;
   for (const [n, R] of rowsC) { const s = R[1].newSales;
-    t += `<tr><td><b>${n}</b></td><td class="r">${s}</td><td class="r">${Math.round(s * buildH)} t</td><td class="r">${Math.round(R[11].customers * a.serviceMin / 60 * SPEED)} t</td><td class="r">${Math.round(R[23].customers * a.serviceMin / 60 * SPEED)} t</td></tr>`; }
+    t += `<tr><td><b>${n}</b></td><td class="r">${s}</td><td class="r">${Math.round(s * buildH)} ${hr}</td><td class="r">${Math.round(R[11].customers * a.serviceMin / 60 * SPEED)} ${hr}</td><td class="r">${Math.round(R[23].customers * a.serviceMin / 60 * SPEED)} ${hr}</td></tr>`; }
   document.getElementById('hrs').innerHTML = t + '</tbody>';
 
   // navigation: one slide at a time, keys, buttons, swipe, #n deep links
@@ -224,7 +244,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   const show = (k, dir) => { k = Math.max(0, Math.min(N - 1, k));
     S.forEach((s, j) => { s.classList.toggle('on', j === k); s.classList.toggle('back', j < k); });
     i = k; document.getElementById('pos').textContent = (k + 1) + ' / ' + N; document.getElementById('prog').style.width = (k + 1) / N * 100 + '%';
-    document.getElementById('prev').disabled = k === 0; document.getElementById('next').textContent = k === N - 1 ? 'Forfra' : 'Næste';
+    document.getElementById('prev').disabled = k === 0; document.getElementById('next').innerHTML = k === N - 1 ? D('Forfra', 'Start over') : D('Næste', 'Next');
     history.replaceState(null, '', '#' + (k + 1)); S[k].scrollTop = 0; };
   document.getElementById('next').onclick = () => show(i === N - 1 ? 0 : i + 1);
   document.getElementById('prev').onclick = () => show(i - 1);
