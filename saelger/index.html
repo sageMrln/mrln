@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="da" class="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MRLN · Bliv sælger</title>
+<link rel="stylesheet" href="../partner/style.css">
+<style>
+html,body{height:100%;overflow:hidden}
+.deck{position:fixed;inset:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:16px;height:60px;padding:0 32px;border-bottom:1px solid var(--line);flex:none}
+.top .logo{font-size:18px}
+.top .pos{margin-left:auto;font:600 14px Inter,Arial,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar2{height:2px;background:var(--line);flex:none}.bar2 i{display:block;height:100%;background:#000;width:0;transition:width .5s var(--ease)}
+.stage{position:relative;flex:1;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:56px 0 40px;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide.back{transform:translateX(-40px)}
+.slide .wrap{max-width:1100px}
+.kick{font:600 14px Inter,Arial,sans-serif;color:var(--muted);margin-bottom:10px}
+.slide h1{font-size:clamp(34px,4.6vw,58px);margin:0 0 18px}
+.slide h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:18px;max-width:900px}
+.slide .lead{margin-bottom:28px}
+.cover{background:var(--bg2)}
+.cover .wrap{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.foot{display:flex;align-items:center;gap:12px;height:72px;padding:0 32px;border-top:1px solid var(--line);flex:none}
+.foot .hint{color:var(--muted);font-size:13px;margin-right:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 24px}
+.stats .card{padding:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.big{font:700 clamp(40px,5vw,64px)/1 var(--disp);letter-spacing:-.02em}
+.assume{font-size:13px;color:var(--muted);margin-top:14px;max-width:900px}
+svg.ch{width:100%;height:auto;display:block;background:var(--bg2);border-radius:20px}
+svg.ch text{font:11px Inter,Arial,sans-serif;fill:#555}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 22px}
+.who span{border:1px solid #000;border-radius:20px;padding:5px 14px;font-size:14px;font-weight:600}
+.who span.p{border-style:dashed}
+ol.plan{list-style:none;counter-reset:n;display:grid;gap:12px;max-width:900px}
+ol.plan li{counter-increment:n;background:var(--card);border-radius:20px;padding:18px 20px 18px 66px;position:relative}
+ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font:700 14px var(--disp)}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.top,.foot{padding:0 16px}.slide{padding:32px 0}.foot .hint{display:none}}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="top"><span class="logo">MRLN</span><span class="pos" id="pos">1 / 10</span></div>
+  <div class="bar2"><i id="prog"></i></div>
+  <div class="stage" id="stage">
+
+  <section class="slide cover"><div class="wrap">
+    <div class="kick">MRLN søger sælgere · hjemmefra · du vælger selv dine timer</div>
+    <h1>Sælg hjemmesider.<br>Bliv betalt hver måned for de kunder, du skaffer.</h1>
+    <p class="lead">Du ringer til lokale virksomheder og finder kunden. Vi bygger siden, driver den og opdaterer den. Du får provision med det samme og en bid af kundens betaling hver måned, så længe kunden bliver.</p>
+    <div class="stats" id="hero"></div>
+    <p class="assume">Eksempel: 3 salg om måneden på Hybrid, før skat. Side 6 viser, hvordan vi regner.</p>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick">1 · Jobbet</div>
+    <h2>Du sælger. Vi gør alt det tekniske.</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Du finder kunden</h3><p class="small">Frisører, håndværkere, restauranter og butikker uden en ordentlig hjemmeside. Du ringer, forklarer pakken og lukker salget.</p></div>
+      <div class="card"><h3>Du sender ønskerne videre</h3><p class="small">Navn, farver, tekster og billeder. Du skal ikke kunne kode, og du skal aldrig bygge noget selv.</p></div>
+      <div class="card"><h3>Vi leverer og passer siden</h3><p class="small">MRLN bygger siden, hoster den og laver alle opdateringer. Din kunde er godt passet, og du kan bruge tiden på næste salg.</p></div>
+    </div>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick">2 · Det, du sælger</div>
+    <h2>Tre pakker. Lav opstart. Fast pris hver måned.</h2>
+    <div class="grid g3" id="pk"></div>
+    <p class="assume">Priser uden moms. Hosting, sikkerhed og opdateringer er med i månedsprisen. Det gør pakken nem at sælge: kunden slipper for en stor regning på én gang.</p>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick">3 · Sådan tjener du</div>
+    <h2>Penge nu, og penge hver måned bagefter.</h2>
+    <p class="lead">På Hybrid får du halvdelen af opstarten, når kunden har betalt. Bagefter får du halvdelen af kundens månedspris, hver måned, så længe kunden betaler.</p>
+    <div class="tbl"><table id="per"></table></div>
+    <p class="assume">Provision på dine egne kunder. Der er intet loft over, hvor mange kunder du kan have.</p>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick">4 · Din løn vokser</div>
+    <h2>Hver kunde lægger sig oven på den forrige.</h2>
+    <p class="lead">Dine gamle kunder bliver ved med at betale, mens du skaffer nye. Derfor stiger din månedsløn, selv når du sælger det samme hver måned.</p>
+    <div class="stats" id="grow"></div>
+    <svg class="ch" id="cG" viewBox="0 0 1000 300"></svg>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick">5 · Vælg din model</div>
+    <h2>Penge nu eller fast indkomst. Du vælger.</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Hunter</h3><div class="price">90/10</div><p class="small">90 % af opstarten, 10 % af månedsprisen. Mest i hånden med det samme.</p></div>
+      <div class="card hl"><span class="tag">Anbefalet</span><h3>Hybrid</h3><div class="price">50/50</div><p class="small">Halvdelen af opstarten, halvdelen hver måned. God start og en løn, der vokser.</p></div>
+      <div class="card"><h3>Pacifist</h3><div class="price">10/90</div><p class="small">10 % af opstarten, 90 % hver måned. Langsom start, størst fast indkomst på sigt.</p></div>
+    </div>
+    <div class="tbl" style="margin-top:22px"><table id="cmp"></table></div>
+    <p class="assume">Regnet med 30 % Basis, 55 % Standard og 15 % Plus, og at ca. 3 % af kunderne siger op hver måned efter bindingsperioden. Før skat.</p>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick">6 · Rammerne</div>
+    <h2>Frihed, så længe du sælger.</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Du vælger selv dine timer</h3><p class="small">Vagttimerne er valgfrie. Du lægger dine timer, når det passer dig.</p></div>
+      <div class="card"><h3>Hjemmefra</h3><p class="small">Arbejdet foregår hjemme. Intet kontor og ingen transport.</p></div>
+      <div class="card"><h3>Udstyr</h3><p class="small">Du ringer med Apple AirPods eller et andet headset i god kvalitet. Miradi godkender det, før du går i gang.</p></div>
+      <div class="card"><h3>Freelance</h3><p class="small">Du arbejder som freelancer på en skriftlig aftale. Du bestemmer selv, hvor meget du vil tjene.</p></div>
+    </div>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick">7 · Kvoten</div>
+    <h2>Én regel: hold farten.</h2>
+    <div class="grid g3">
+      <div class="card"><h3>2 salg om måneden</h3><p class="small">24 salg på 12 måneder giver dig fuld månedlig provision de næste 12 måneder.</p></div>
+      <div class="card"><h3>De første 3 måneder er fri</h3><p class="small">Mens du lærer, er der ingen kvote. Du får fuld provision uanset hvad.</p></div>
+      <div class="card"><h3>Under kvoten</h3><p class="small">Du beholder dine kunder, men får halv månedlig provision, indtil du er over kvoten igen. Provisionen ved salget er altid fuld.</p></div>
+    </div>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick">8 · Hvorfor det er det værd</div>
+    <h2>Et job, der bliver mere værd, jo længere du er her.</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Løn, der hober sig op</h3><p class="small">De fleste salgsjob starter forfra hver måned. Her bliver dine kunder ved med at betale dig.</p></div>
+      <div class="card"><h3>Intet loft</h3><p class="small">Jo flere kunder, jo mere. 5 salg om måneden på Hybrid giver ca. <b id="h5"></b> om måneden efter 2 år.</p></div>
+      <div class="card"><h3>Et nemt produkt</h3><p class="small">Lav opstart, fast lav pris og alt inklusive. Kunden skal ikke tage stilling til teknik.</p></div>
+      <div class="card"><h3>Vi leverer hurtigt</h3><p class="small">Siderne bygges hurtigt, så din kunde ser resultatet tidligt.</p></div>
+    </div>
+  </div></section>
+
+  <section class="slide cover"><div class="wrap">
+    <div class="kick">9 · Næste skridt</div>
+    <h2>Klar til at starte?</h2>
+    <ol class="plan">
+      <li><b>Tal med Miradi</b> om dig, og om hvordan du vil arbejde.</li>
+      <li><b>Få dit headset godkendt.</b></li>
+      <li><b>Vælg din model</b>: Hunter, Hybrid eller Pacifist.</li>
+      <li><b>Underskriv aftalen</b>, og ring dit første opkald.</li>
+    </ol>
+    <p class="assume" style="margin-top:28px">Alle beløb er eksempler før skat, ikke en garanti. Din indtjening afhænger af, hvor meget du sælger. De endelige vilkår står i din aftale.</p>
+  </div></section>
+
+  </div>
+  <div class="foot"><span class="hint">← → piletaster · swipe på mobil</span><button class="btn ghost" id="prev">Forrige</button><button class="btn" id="next">Næste</button></div>
+</div>
+<script src="../partner/model.js"></script>
+<script>
+(() => {
+  const kr = v => Math.round(v).toLocaleString('da-DK') + ' kr.';
+  const P = MRLN.PACKAGES, C = MRLN.CONTRACTS, a = MRLN.DEFAULTS, mix = { basis: 0.3, standard: 0.55, plus: 0.15 };
+  const sim = (con, n) => MRLN.simulate([{ name: 'Du', contract: con, perMonth: n, mix }], 24, a, { quota: 24 });
+  const run = (con, n) => sim(con, n).map(r => r.agents[0].active + r.agents[0].passive);
+  const sum = (x, f, t) => x.slice(f, t).reduce((s, v) => s + v, 0);
+  const card = (v, l, s) => `<div class="card"><div class="num">${v}</div><div class="small">${l}</div>${s ? `<div class="small">${s}</div>` : ''}</div>`;
+  const H2 = run('hybrid', 2), H3 = run('hybrid', 3), H5 = run('hybrid', 5);
+
+  document.getElementById('hero').innerHTML = card(kr(H3[0]), 'din første måned') + card(kr(H3[11]), 'om måneden efter 1 år') + card(kr(H3[23]), 'om måneden efter 2 år') + card(kr(sum(H3, 12, 24)), 'i alt i dit andet år');
+  document.getElementById('pk').innerHTML = Object.values(P).map(p => `<div class="card${p.name === 'Standard' ? ' hl' : ''}">${p.name === 'Standard' ? '<span class="tag">Mest valgt</span>' : ''}<h3>${p.name}</h3><div class="price">${p.month.toLocaleString('da-DK')} kr.<small> / md</small></div><p class="small">+ ${p.setup.toLocaleString('da-DK')} kr. i opstart · ${p.binding} mdr. binding</p></div>`).join('');
+
+  let t = '<thead><tr><th>Pakke</th><th class="r">Du får ved salget</th><th class="r">Du får hver måned pr. kunde</th><th class="r">I alt det første år med kunden</th></tr></thead><tbody>';
+  for (const k in P) { const s = P[k].setup * C.hybrid.s, m = P[k].month * C.hybrid.m;
+    t += `<tr><td><b>${P[k].name}</b></td><td class="r">${kr(s)}</td><td class="r">${kr(m)}</td><td class="r"><b>${kr(s + m * 11)}</b></td></tr>`; }
+  document.getElementById('per').innerHTML = t + '</tbody>';
+
+  document.getElementById('grow').innerHTML = card(kr(H2[23]), '2 salg om måneden', 'pr. md efter 2 år') + card(kr(H3[23]), '3 salg om måneden', 'pr. md efter 2 år') + card(kr(H5[23]), '5 salg om måneden', 'pr. md efter 2 år') + card(Math.round(sim('hybrid', 3)[23].customers), 'betalende kunder efter 2 år', 'ved 3 salg om måneden');
+  document.getElementById('h5').textContent = kr(H5[23]);
+
+  const el = document.getElementById('cG'), W = 1000, Hh = 300, l = 70, r = 20, tp = 24, b = 34;
+  const series = [{ name: '5 salg/md', color: '#000', data: H5 }, { name: '3 salg/md', color: '#006bea', data: H3 }, { name: '2 salg/md', color: '#bbb', data: H2 }];
+  const max = Math.max(...H5) * 1.1, x = i => l + i * (W - l - r) / 23, y = v => tp + (Hh - tp - b) * (1 - v / max);
+  let g = '';
+  for (let k = 0; k <= 4; k++) { const v = max * k / 4; g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e3e3"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v / 1000)}k</text>`; }
+  for (let i = 2; i < 24; i += 3) g += `<text x="${x(i)}" y="${Hh - 10}" text-anchor="middle">md ${i + 1}</text>`;
+  series.forEach((s, j) => { g += `<path d="${s.data.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round"/><circle cx="${l + 14 + j * 160}" cy="12" r="5" fill="${s.color}"/><text x="${l + 24 + j * 160}" y="16" style="font-weight:600;fill:#000">${s.name}</text>`; });
+  el.innerHTML = g;
+
+  let c = '<thead><tr><th>Ved 3 salg om måneden</th><th class="r">Første måned</th><th class="r">Pr. md efter 1 år</th><th class="r">Pr. md efter 2 år</th><th class="r">I alt over 2 år</th></tr></thead><tbody>';
+  for (const k of ['hunter', 'hybrid', 'pacifist']) { const R = run(k, 3);
+    c += `<tr><td><b>${C[k].name}</b></td><td class="r">${kr(R[0])}</td><td class="r">${kr(R[11])}</td><td class="r">${kr(R[23])}</td><td class="r"><b>${kr(sum(R, 0, 24))}</b></td></tr>`; }
+  document.getElementById('cmp').innerHTML = c + '</tbody>';
+
+  // navigation: one slide at a time, keys, buttons, swipe, #n deep links
+  const S = [...document.querySelectorAll('.slide')], N = S.length;
+  let i = Math.min(N - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+  const show = (k, dir) => { k = Math.max(0, Math.min(N - 1, k));
+    S.forEach((s, j) => { s.classList.toggle('on', j === k); s.classList.toggle('back', j < k); });
+    i = k; document.getElementById('pos').textContent = (k + 1) + ' / ' + N; document.getElementById('prog').style.width = (k + 1) / N * 100 + '%';
+    document.getElementById('prev').disabled = k === 0; document.getElementById('next').textContent = k === N - 1 ? 'Forfra' : 'Næste';
+    history.replaceState(null, '', '#' + (k + 1)); S[k].scrollTop = 0; };
+  document.getElementById('next').onclick = () => show(i === N - 1 ? 0 : i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  addEventListener('keydown', e => { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); } });
+  let x0 = null; addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+  addEventListener('touchend', e => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); x0 = null; });
+  show(i);
+})();
+</script>
+</body>
+</html>
