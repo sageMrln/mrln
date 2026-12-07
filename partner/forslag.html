@@ -106,7 +106,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   <section class="slide"><div class="wrap">
     <div class="kick">7 · Hvad det kræver af os</div>
     <h2>Pengene er der. Tiden er det, vi skal løse.</h2>
-    <p class="lead">Tallene regner vores egen tid som gratis. Det er den ikke. Med Raphael tager byggeri og opdateringer cirka halvdelen af tiden i hånden, og timerne herunder er allerede halveret.</p>
+    <p class="lead">Tallene regner vores egen tid som gratis. Det er den ikke. En side tager ca. 1 time i alt med kundens feedback, fordelt over den tid kunden har brug for. Opdateringstimerne er halveret, fordi Raphael laver dem.</p>
     <div class="tbl"><table id="hrs"></table></div>
     <div class="call green" style="margin-top:22px"><b>Planen:</b> Hver slags opdatering laver vi i hånden 1-3 gange. Derefter bliver den et værktøj, der kører af sig selv uden betalt tid. Raphael bygger sider og værktøjer, så timerne falder, mens kunderne stiger.</div>
   </div></section>
@@ -215,7 +215,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   const buildH = Object.keys(P).reduce((x, k) => x + mix[k] * P[k].buildH, 0);
   let t = '<thead><tr><th></th><th class="r">Salg pr. md</th><th class="r">Byggetimer pr. md</th><th class="r">Opdateringstimer pr. md efter 1 år</th><th class="r">Opdateringstimer pr. md efter 2 år</th></tr></thead><tbody>';
   for (const [n, R] of rowsC) { const s = R[1].newSales;
-    t += `<tr><td><b>${n}</b></td><td class="r">${s}</td><td class="r">${Math.round(s * buildH * SPEED)} t</td><td class="r">${Math.round(R[11].customers * a.serviceMin / 60 * SPEED)} t</td><td class="r">${Math.round(R[23].customers * a.serviceMin / 60 * SPEED)} t</td></tr>`; }
+    t += `<tr><td><b>${n}</b></td><td class="r">${s}</td><td class="r">${Math.round(s * buildH)} t</td><td class="r">${Math.round(R[11].customers * a.serviceMin / 60 * SPEED)} t</td><td class="r">${Math.round(R[23].customers * a.serviceMin / 60 * SPEED)} t</td></tr>`; }
   document.getElementById('hrs').innerHTML = t + '</tbody>';
 
   // navigation: one slide at a time, keys, buttons, swipe, #n deep links

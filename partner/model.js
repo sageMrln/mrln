@@ -2,9 +2,9 @@
 // Prices are ex VAT (terms 3.1). Expected-value model: fractional customers, deterministic.
 const MRLN = (() => {
   const PACKAGES = {
-    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 3,  binding: 6 },
-    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 6,  binding: 6 },
-    plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 12, binding: 12 },
+    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 6 },   // sir 7 Dec: ~1 h of work per site incl. feedback
+    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 6 },
+    plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12 },
   };
   const CONTRACTS = {
     hunter:   { name: 'Hunter',   s: 0.9, m: 0.1 },
@@ -15,7 +15,7 @@ const MRLN = (() => {
   const DEFAULTS = {
     hostPerSite: 4,       // kr/site/month: infra stack, see 100-site page
     serviceMin: 30,       // minutes of update work per site per month (max allowed ~130)
-    rate: 250,            // kr/hour for paid labour (0 = owner does it himself)
+    rate: 0,              // kr/hour for paid labour; 0 = we do it ourselves (sir 7 Dec: our time is not a cost)
     cardPct: 0.015, cardFix: 1.8,   // ordinary EEA card (sales guide)
     empLoad: 0,           // 0.125 if agents are employees (holiday pay on commission)
     churn: 0.03,          // monthly cancellations after binding

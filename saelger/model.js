@@ -1,8 +1,8 @@
 const MRLN = (() => {
   const PACKAGES = {
-    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 3,  binding: 6 },
-    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 6,  binding: 6 },
-    plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 12, binding: 12 },
+    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 6 },
+    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 6 },
+    plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12 },
   };
   const CONTRACTS = {
     hunter:   { name: 'Hunter',   s: 0.9, m: 0.1 },
@@ -12,7 +12,7 @@ const MRLN = (() => {
   const DEFAULTS = {
     hostPerSite: 4,
     serviceMin: 30,
-    rate: 250,
+    rate: 0,
     cardPct: 0.015, cardFix: 1.8,
     empLoad: 0,
     churn: 0.03,
