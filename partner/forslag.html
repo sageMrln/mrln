@@ -100,13 +100,13 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
     <div class="kick">6 · Side om side</div>
     <h2>Hvad sælgerne gør ved tallene.</h2>
     <div class="tbl"><table id="cmp"></table></div>
-    <p class="assume">Overskuddet er det, der er tilbage, når sælgerne er betalt, og kortgebyrer, drift og 3.000 kr. i faste udgifter er trukket fra. Hver af os to får 40 % af overskuddet; de sidste 20 % bliver i firmaet. Alt er før skat.</p>
+    <p class="assume">Overskuddet er det, der er tilbage, når sælgerne er betalt, og kortgebyrer, drift og <span class="fast"></span> er trukket fra. Hver af os to får 40 % af overskuddet; de sidste 20 % bliver i firmaet. Alt er før skat.</p>
   </div></section>
 
   <section class="slide"><div class="wrap">
     <div class="kick">7 · Hvad det kræver af os</div>
     <h2>Pengene er der. Tiden er det, vi skal løse.</h2>
-    <p class="lead">Tallene regner vores egen tid som gratis. Det er den ikke. Byggetid og opdateringer er det, der kan æde os, hvis vi gør alt i hånden.</p>
+    <p class="lead">Tallene regner vores egen tid som gratis. Det er den ikke. Med Raphael tager byggeri og opdateringer cirka halvdelen af tiden i hånden, og timerne herunder er allerede halveret.</p>
     <div class="tbl"><table id="hrs"></table></div>
     <div class="call green" style="margin-top:22px"><b>Planen:</b> Hver slags opdatering laver vi i hånden 1-3 gange. Derefter bliver den et værktøj, der kører af sig selv uden betalt tid. Raphael bygger sider og værktøjer, så timerne falder, mens kunderne stiger.</div>
   </div></section>
@@ -166,11 +166,14 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   const P = MRLN.PACKAGES, mix = { basis: 0.3, standard: 0.55, plus: 0.15 };
   MRLN.CONTRACTS.owner = { name: 'Ejer', s: 0, m: 0 };              // owners sell for themselves: no commission paid out
   const a = { ...MRLN.DEFAULTS, rate: 0 };                          // our own time is not paid cash; slide 7 counts the hours
-  const FIXED = 3000, RETAIN = 0.2, MONTHS = 24;
+  const CLAUDE = Math.round(200 * 6.8784);                          // Claude Ultra (ex Max 20x) 200 USD/md, kurs 7 Dec 2026
+  const FIXED = 3000 + CLAUDE, RETAIN = 0.2, MONTHS = 24, SPEED = 0.5; // SPEED: sir 7 Dec, Raphael builds/updates in half the hand time
   const own = n => ['Miradi', 'Hussi'].map(name => ({ name, contract: 'owner', perMonth: n, mix }));
   const sellers = (k, n) => [...Array(k).keys()].map(i => ({ name: 'Sælger ' + (i + 1), contract: 'hybrid', perMonth: n, mix }));
   const run = ags => MRLN.simulate(ags, MONTHS, a, { quota: 24 });
   const A = run(own(2)), B2 = run([...own(2), ...sellers(2, 3)]), B = run([...own(2), ...sellers(3, 3)]);
+  const FASTTXT = `${kr(FIXED)} i faste udgifter om måneden (heraf ${kr(CLAUDE)} til Claude Ultra, der holder Raphael kørende)`;
+  document.querySelectorAll('.fast').forEach(e => e.textContent = FASTTXT);
   const profit = r => r.contribution - FIXED, each = r => Math.max(0, profit(r)) * (1 - RETAIN) / 2;
   const card = (v, l, s) => `<div class="card"><div class="num">${v}</div><div class="small">${l}</div>${s ? `<div class="small">${s}</div>` : ''}</div>`;
 
@@ -201,7 +204,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   document.getElementById('sB').innerHTML = stats(B, 'efter sælgernes provision');
   chart('cA', [{ name: 'Overskud pr. md', color: '#000', data: A.map(profit) }, { name: 'Hver af os hæver', color: '#006bea', data: A.map(each) }], lab);
   chart('cB', [{ name: 'Overskud pr. md', color: '#000', data: B.map(profit) }, { name: 'Hver af os hæver', color: '#006bea', data: B.map(each) }, { name: 'Os to alene (hæver)', color: '#bbb', data: A.map(each) }], lab);
-  document.getElementById('aA').textContent = 'Antagelser: 30 % Basis, 55 % Standard, 15 % Plus. 3 % opsigelser om måneden efter binding. 3.000 kr. i faste udgifter om måneden. Vi bygger og opdaterer selv, så vores tid er ikke regnet som udgift (se side 7).';
+  document.getElementById('aA').textContent = 'Antagelser: 30 % Basis, 55 % Standard, 15 % Plus. 3 % opsigelser om måneden efter binding. ' + FASTTXT + '. Vi bygger og opdaterer selv, så vores tid er ikke regnet som udgift (se side 7).';
 
   const rowsC = [['Os to', A], ['Os to + 2 sælgere', B2], ['Os to + 3 sælgere', B]];
   let h = '<thead><tr><th></th><th class="r">Kunder efter 1 år</th><th class="r">Kunder efter 2 år</th><th class="r">Firmaets overskud pr. md efter 2 år</th><th class="r">Hver af os to får pr. md efter 1 år</th><th class="r">Hver af os to får pr. md efter 2 år</th><th class="r">Hver sælger får pr. md efter 2 år</th></tr></thead><tbody>';
@@ -210,9 +213,9 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   document.getElementById('cmp').innerHTML = h + '</tbody>';
 
   const buildH = Object.keys(P).reduce((x, k) => x + mix[k] * P[k].buildH, 0);
-  let t = '<thead><tr><th></th><th class="r">Salg pr. md</th><th class="r">Byggetimer pr. md</th><th class="r">Opdateringstimer pr. md, 12 mdr. (i hånden)</th><th class="r">… 24 mdr. (i hånden)</th></tr></thead><tbody>';
+  let t = '<thead><tr><th></th><th class="r">Salg pr. md</th><th class="r">Byggetimer pr. md</th><th class="r">Opdateringstimer pr. md efter 1 år</th><th class="r">Opdateringstimer pr. md efter 2 år</th></tr></thead><tbody>';
   for (const [n, R] of rowsC) { const s = R[1].newSales;
-    t += `<tr><td><b>${n}</b></td><td class="r">${s}</td><td class="r">${Math.round(s * buildH)} t</td><td class="r">${Math.round(R[11].customers * a.serviceMin / 60)} t</td><td class="r">${Math.round(R[23].customers * a.serviceMin / 60)} t</td></tr>`; }
+    t += `<tr><td><b>${n}</b></td><td class="r">${s}</td><td class="r">${Math.round(s * buildH * SPEED)} t</td><td class="r">${Math.round(R[11].customers * a.serviceMin / 60 * SPEED)} t</td><td class="r">${Math.round(R[23].customers * a.serviceMin / 60 * SPEED)} t</td></tr>`; }
   document.getElementById('hrs').innerHTML = t + '</tbody>';
 
   // navigation: one slide at a time, keys, buttons, swipe, #n deep links
