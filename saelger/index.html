@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>MRLN · Bliv sælger</title>
-<link rel="stylesheet" href="../partner/style.css">
+<link rel="stylesheet" href="style.css">
 <style>
 html,body{height:100%;overflow:hidden}
 .deck{position:fixed;inset:0;display:flex;flex-direction:column}
@@ -38,149 +38,182 @@ ol.plan{list-style:none;counter-reset:n;display:grid;gap:12px;max-width:900px}
 ol.plan li{counter-increment:n;background:var(--card);border-radius:20px;padding:18px 20px 18px 66px;position:relative}
 ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font:700 14px var(--disp)}
 @media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.top,.foot{padding:0 16px}.slide{padding:32px 0}.foot .hint{display:none}}
+.langpick{display:flex;gap:12px;margin-bottom:28px}
+.langpick button{font:700 18px var(--disp);padding:14px 30px;border-radius:30px;border:2px solid #000;background:#fff;color:#000;cursor:pointer}
+.langpick button.on{background:#000;color:#fff}
 </style>
 </head>
 <body>
 <div class="deck">
-  <div class="top"><span class="logo">MRLN</span><span class="pos" id="pos">1 / 10</span></div>
+  <div class="top"><span class="logo">MRLN</span><span class="pos" id="pos">1 / 11</span></div>
   <div class="bar2"><i id="prog"></i></div>
   <div class="stage" id="stage">
 
   <section class="slide cover"><div class="wrap">
-    <div class="kick">MRLN søger sælgere · hjemmefra · du vælger selv dine timer</div>
-    <h1>Sælg hjemmesider.<br>Bliv betalt hver måned for de kunder, du skaffer.</h1>
-    <p class="lead">Du ringer til lokale virksomheder og finder kunden. Vi bygger siden, driver den og opdaterer den. Du får provision med det samme og en bid af kundens betaling hver måned, så længe kunden bliver.</p>
+    <div class="langpick"><button data-l="da">Dansk</button><button data-l="en">English</button></div>
+    <div class="kick"><span class="da">MRLN søger sælgere · hjemmefra · du vælger selv dine timer</span><span class="en">MRLN is hiring sellers · from home · you choose your own hours</span></div>
+    <h1><span class="da">Sælg hjemmesider.<br>Byg en indkomst, der bliver ved.</span><span class="en">Sell websites.<br>Build an income that keeps paying.</span></h1>
+    <p class="lead"><span class="da">Du ringer til lokale virksomheder og finder kunden. Vi bygger siden, driver den og opdaterer den. Du får provision ved salget og en bid af kundens betaling hver måned, så længe kunden bliver.</span><span class="en">You call local businesses and find the customer. We build the site, run it and update it. You get commission on the sale and a share of the customer's payment every month for as long as they stay.</span></p>
     <div class="stats" id="hero"></div>
-    <p class="assume">Eksempel: 3 salg om måneden på Hybrid, før skat. Side 6 viser, hvordan vi regner.</p>
+    <p class="assume"><span class="da">Eksempel: 3 salg om måneden på Hybrid, før skat. Side 7 viser, hvordan vi regner.</span><span class="en">Example: 3 sales a month on Hybrid, before tax. Page 7 shows how we calculate.</span></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">1 · Jobbet</div>
-    <h2>Du sælger. Vi gør alt det tekniske.</h2>
+    <div class="kick"><span class="da">1 · Idéen</span><span class="en">1 · The idea</span></div>
+    <h2><span class="da">Hvorfor sælge til en kunde én gang, når du kan tjene på den hver måned?</span><span class="en">Why get paid for a customer once, when you can get paid every month?</span></h2>
+    <p class="lead"><span class="da">I et almindeligt salgsjob kan du lukke 500 kunder på et år og alligevel starte på nul næste måned. Hos MRLN bliver dine kunder ved med at betale dig. Du bygger en passiv indkomst med de samme kunder, du allerede har skaffet.</span><span class="en">In a normal sales job you can close 500 customers in a year and still start from zero next month. At MRLN your customers keep paying you. You build a passive income from the customers you have already won.</span></p>
+    <h3 style="margin:6px 0 12px"><span class="da">Sælg 3 om måneden i ét år. Stop så helt.</span><span class="en">Sell 3 a month for one year. Then stop completely.</span></h3>
+    <div class="tbl"><table id="stop"></table></div>
+    <p class="assume"><span class="da">Kvoten holder dig på fuld provision i 12 måneder efter dit sidste kvoteår. Sælger du slet ikke mere efter det, falder den månedlige provision til det halve. Før skat.</span><span class="en">The quota keeps you on full commission for 12 months after your last quota year. If you stop selling for longer, the monthly commission drops to half. Before tax.</span></p>
+  </div></section>
+
+  <section class="slide"><div class="wrap">
+    <div class="kick"><span class="da">2 · Jobbet</span><span class="en">2 · The job</span></div>
+    <h2><span class="da">Du sælger. Vi gør alt det tekniske.</span><span class="en">You sell. We do everything technical.</span></h2>
     <div class="grid g3">
-      <div class="card"><h3>Du finder kunden</h3><p class="small">Frisører, håndværkere, restauranter og butikker uden en ordentlig hjemmeside. Du ringer, forklarer pakken og lukker salget.</p></div>
-      <div class="card"><h3>Du sender ønskerne videre</h3><p class="small">Navn, farver, tekster og billeder. Du skal ikke kunne kode, og du skal aldrig bygge noget selv.</p></div>
-      <div class="card"><h3>Vi leverer og passer siden</h3><p class="small">MRLN bygger siden, hoster den og laver alle opdateringer. Din kunde er godt passet, og du kan bruge tiden på næste salg.</p></div>
+      <div class="card"><h3><span class="da">Du finder kunden</span><span class="en">You find the customer</span></h3><p class="small"><span class="da">Frisører, håndværkere, restauranter og butikker uden en ordentlig hjemmeside. Du ringer, forklarer pakken og lukker salget.</span><span class="en">Hairdressers, tradespeople, restaurants and shops without a proper website. You call, explain the package and close the sale.</span></p></div>
+      <div class="card"><h3><span class="da">Du sender ønskerne videre</span><span class="en">You pass on their wishes</span></h3><p class="small"><span class="da">Navn, farver, tekster og billeder. Du skal ikke kunne kode, og du skal aldrig bygge noget selv.</span><span class="en">Name, colours, text and photos. You don't need to code, and you never build anything yourself.</span></p></div>
+      <div class="card"><h3><span class="da">Vi leverer og passer siden</span><span class="en">We deliver and look after it</span></h3><p class="small"><span class="da">MRLN bygger siden, hoster den og laver alle opdateringer. Din kunde er godt passet, og du kan bruge tiden på næste salg.</span><span class="en">MRLN builds the site, hosts it and does every update. Your customer is looked after, and you spend your time on the next sale.</span></p></div>
     </div>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">2 · Det, du sælger</div>
-    <h2>Tre pakker. Lav opstart. Fast pris hver måned.</h2>
+    <div class="kick"><span class="da">3 · Det, du sælger</span><span class="en">3 · What you sell</span></div>
+    <h2><span class="da">Tre pakker. Lav opstart. Fast pris hver måned.</span><span class="en">Three packages. Low setup. Fixed monthly price.</span></h2>
     <div class="grid g3" id="pk"></div>
-    <p class="assume">Priser uden moms. Hosting, sikkerhed og opdateringer er med i månedsprisen. Det gør pakken nem at sælge: kunden slipper for en stor regning på én gang.</p>
+    <p class="assume"><span class="da">Priser uden moms. Hosting, sikkerhed og opdateringer er med i månedsprisen. Det gør pakken nem at sælge: kunden slipper for en stor regning på én gang.</span><span class="en">Prices exclude VAT. Hosting, security and updates are included in the monthly price. That makes it easy to sell: no big one-off bill for the customer.</span></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">3 · Sådan tjener du</div>
-    <h2>Penge nu, og penge hver måned bagefter.</h2>
-    <p class="lead">På Hybrid får du halvdelen af opstarten, når kunden har betalt. Bagefter får du halvdelen af kundens månedspris, hver måned, så længe kunden betaler.</p>
+    <div class="kick"><span class="da">4 · Sådan tjener du</span><span class="en">4 · How you earn</span></div>
+    <h2><span class="da">Penge nu, og penge hver måned bagefter.</span><span class="en">Money now, and money every month after.</span></h2>
+    <p class="lead"><span class="da">På Hybrid får du halvdelen af opstarten, når kunden har betalt. Bagefter får du halvdelen af kundens månedspris, hver måned, så længe kunden betaler.</span><span class="en">On Hybrid you get half the setup fee once the customer has paid. After that you get half the customer's monthly price, every month, for as long as they pay.</span></p>
     <div class="tbl"><table id="per"></table></div>
-    <p class="assume">Provision på dine egne kunder. Der er intet loft over, hvor mange kunder du kan have.</p>
+    <p class="assume"><span class="da">Provision på dine egne kunder. Der er intet loft over, hvor mange kunder du kan have.</span><span class="en">Commission on your own customers. There is no cap on how many customers you can have.</span></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">4 · Din løn vokser</div>
-    <h2>Hver kunde lægger sig oven på den forrige.</h2>
-    <p class="lead">Dine gamle kunder bliver ved med at betale, mens du skaffer nye. Derfor stiger din månedsløn, selv når du sælger det samme hver måned.</p>
+    <div class="kick"><span class="da">5 · Din løn vokser</span><span class="en">5 · Your pay grows</span></div>
+    <h2><span class="da">Hver kunde lægger sig oven på den forrige.</span><span class="en">Every customer stacks on top of the last.</span></h2>
+    <p class="lead"><span class="da">Dine gamle kunder bliver ved med at betale, mens du skaffer nye. Derfor stiger din månedsløn, selv når du sælger det samme hver måned.</span><span class="en">Your old customers keep paying while you win new ones. So your monthly pay rises even when you sell the same amount every month.</span></p>
     <div class="stats" id="grow"></div>
     <svg class="ch" id="cG" viewBox="0 0 1000 300"></svg>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">5 · Vælg din model</div>
-    <h2>Penge nu eller fast indkomst. Du vælger.</h2>
+    <div class="kick"><span class="da">6 · Vælg din model</span><span class="en">6 · Choose your model</span></div>
+    <h2><span class="da">Penge nu eller fast indkomst. Du vælger.</span><span class="en">Money now or steady income. You choose.</span></h2>
     <div class="grid g3">
-      <div class="card"><h3>Hunter</h3><div class="price">90/10</div><p class="small">90 % af opstarten, 10 % af månedsprisen. Mest i hånden med det samme.</p></div>
-      <div class="card hl"><span class="tag">Anbefalet</span><h3>Hybrid</h3><div class="price">50/50</div><p class="small">Halvdelen af opstarten, halvdelen hver måned. God start og en løn, der vokser.</p></div>
-      <div class="card"><h3>Pacifist</h3><div class="price">10/90</div><p class="small">10 % af opstarten, 90 % hver måned. Langsom start, størst fast indkomst på sigt.</p></div>
+      <div class="card"><h3>Hunter</h3><div class="price">90/10</div><p class="small"><span class="da">90 % af opstarten, 10 % af månedsprisen. Mest i hånden med det samme.</span><span class="en">90% of the setup, 10% of the monthly price. The most cash up front.</span></p></div>
+      <div class="card hl"><span class="tag"><span class="da">Anbefalet</span><span class="en">Recommended</span></span><h3>Hybrid</h3><div class="price">50/50</div><p class="small"><span class="da">Halvdelen af opstarten, halvdelen hver måned. God start og en løn, der vokser.</span><span class="en">Half the setup, half every month. A good start and pay that grows.</span></p></div>
+      <div class="card"><h3>Pacifist</h3><div class="price">10/90</div><p class="small"><span class="da">10 % af opstarten, 90 % hver måned. Langsom start, størst passiv indkomst.</span><span class="en">10% of the setup, 90% every month. Slow start, the biggest passive income.</span></p></div>
     </div>
     <div class="tbl" style="margin-top:22px"><table id="cmp"></table></div>
-    <p class="assume">Regnet med 30 % Basis, 55 % Standard og 15 % Plus, og at ca. 3 % af kunderne siger op hver måned efter bindingsperioden. Før skat.</p>
+    <p class="assume"><span class="da">Regnet med 30 % Basis, 55 % Standard og 15 % Plus, og at ca. 3 % af kunderne siger op hver måned efter bindingsperioden. Før skat.</span><span class="en">Calculated with 30% Basis, 55% Standard and 15% Plus, and about 3% of customers cancelling each month after the binding period. Before tax.</span></p>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">6 · Rammerne</div>
-    <h2>Frihed, så længe du sælger.</h2>
+    <div class="kick"><span class="da">7 · Rammerne</span><span class="en">7 · The terms</span></div>
+    <h2><span class="da">Frihed, så længe du sælger.</span><span class="en">Freedom, as long as you sell.</span></h2>
     <div class="grid g2">
-      <div class="card"><h3>Du vælger selv dine timer</h3><p class="small">Vagttimerne er valgfrie. Du lægger dine timer, når det passer dig.</p></div>
-      <div class="card"><h3>Hjemmefra</h3><p class="small">Arbejdet foregår hjemme. Intet kontor og ingen transport.</p></div>
-      <div class="card"><h3>Udstyr</h3><p class="small">Du ringer med Apple AirPods eller et andet headset i god kvalitet. Miradi godkender det, før du går i gang.</p></div>
-      <div class="card"><h3>Freelance</h3><p class="small">Du arbejder som freelancer på en skriftlig aftale. Du bestemmer selv, hvor meget du vil tjene.</p></div>
+      <div class="card"><h3><span class="da">Du vælger selv dine timer</span><span class="en">You choose your hours</span></h3><p class="small"><span class="da">Vagttimerne er valgfrie. Du lægger dine timer, når det passer dig.</span><span class="en">Shifts are optional. You work when it suits you.</span></p></div>
+      <div class="card"><h3><span class="da">Hjemmefra</span><span class="en">From home</span></h3><p class="small"><span class="da">Arbejdet foregår hjemme. Intet kontor og ingen transport.</span><span class="en">You work from home. No office and no commute.</span></p></div>
+      <div class="card"><h3><span class="da">Udstyr</span><span class="en">Equipment</span></h3><p class="small"><span class="da">Du ringer med Apple AirPods eller et andet headset i god kvalitet. Miradi godkender det, før du går i gang.</span><span class="en">You call with Apple AirPods or another good-quality headset. Miradi approves it before you start.</span></p></div>
+      <div class="card"><h3><span class="da">Freelance</span><span class="en">Freelance</span></h3><p class="small"><span class="da">Du arbejder som freelancer på en skriftlig aftale. Du bestemmer selv, hvor meget du vil tjene.</span><span class="en">You work as a freelancer on a written agreement. You decide how much you want to earn.</span></p></div>
     </div>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">7 · Kvoten</div>
-    <h2>Én regel: hold farten.</h2>
+    <div class="kick"><span class="da">8 · Kvoten</span><span class="en">8 · The quota</span></div>
+    <h2><span class="da">Én regel: hold farten.</span><span class="en">One rule: keep the pace.</span></h2>
     <div class="grid g3">
-      <div class="card"><h3>2 salg om måneden</h3><p class="small">24 salg på 12 måneder giver dig fuld månedlig provision de næste 12 måneder.</p></div>
-      <div class="card"><h3>De første 3 måneder er fri</h3><p class="small">Mens du lærer, er der ingen kvote. Du får fuld provision uanset hvad.</p></div>
-      <div class="card"><h3>Under kvoten</h3><p class="small">Du beholder dine kunder, men får halv månedlig provision, indtil du er over kvoten igen. Provisionen ved salget er altid fuld.</p></div>
+      <div class="card"><h3><span class="da">2 salg om måneden</span><span class="en">2 sales a month</span></h3><p class="small"><span class="da">24 salg på 12 måneder giver dig fuld månedlig provision de næste 12 måneder.</span><span class="en">24 sales in 12 months gives you full monthly commission for the next 12 months.</span></p></div>
+      <div class="card"><h3><span class="da">De første 3 måneder er fri</span><span class="en">The first 3 months are free</span></h3><p class="small"><span class="da">Mens du lærer, er der ingen kvote. Du får fuld provision uanset hvad.</span><span class="en">While you learn there is no quota. You get full commission no matter what.</span></p></div>
+      <div class="card"><h3><span class="da">Under kvoten</span><span class="en">Below quota</span></h3><p class="small"><span class="da">Du beholder dine kunder, men får halv månedlig provision, indtil du er over kvoten igen. Provisionen ved salget er altid fuld.</span><span class="en">You keep your customers but get half the monthly commission until you are back over quota. Commission on the sale is always full.</span></p></div>
     </div>
   </div></section>
 
   <section class="slide"><div class="wrap">
-    <div class="kick">8 · Hvorfor det er det værd</div>
-    <h2>Et job, der bliver mere værd, jo længere du er her.</h2>
+    <div class="kick"><span class="da">9 · Hvorfor det er det værd</span><span class="en">9 · Why it's worth it</span></div>
+    <h2><span class="da">Et job, der bliver mere værd, jo længere du er her.</span><span class="en">A job that is worth more the longer you stay.</span></h2>
     <div class="grid g2">
-      <div class="card"><h3>Løn, der hober sig op</h3><p class="small">De fleste salgsjob starter forfra hver måned. Her bliver dine kunder ved med at betale dig.</p></div>
-      <div class="card"><h3>Intet loft</h3><p class="small">Jo flere kunder, jo mere. 5 salg om måneden på Hybrid giver ca. <b id="h5"></b> om måneden efter 2 år.</p></div>
-      <div class="card"><h3>Et nemt produkt</h3><p class="small">Lav opstart, fast lav pris og alt inklusive. Kunden skal ikke tage stilling til teknik.</p></div>
-      <div class="card"><h3>Vi leverer hurtigt</h3><p class="small">Siderne bygges hurtigt, så din kunde ser resultatet tidligt.</p></div>
+      <div class="card"><h3><span class="da">Løn, der hober sig op</span><span class="en">Pay that stacks up</span></h3><p class="small"><span class="da">De fleste salgsjob starter forfra hver måned. Her bliver dine kunder ved med at betale dig.</span><span class="en">Most sales jobs start from zero every month. Here your customers keep paying you.</span></p></div>
+      <div class="card"><h3><span class="da">Intet loft</span><span class="en">No ceiling</span></h3><p class="small"><span class="da">Jo flere kunder, jo mere. 5 salg om måneden på Hybrid giver ca. </span><span class="en">More customers, more money. 5 sales a month on Hybrid gives about </span><b class="h5"></b><span class="da"> om måneden efter 2 år.</span><span class="en"> a month after 2 years.</span></p></div>
+      <div class="card"><h3><span class="da">Et nemt produkt</span><span class="en">An easy product</span></h3><p class="small"><span class="da">Lav opstart, fast lav pris og alt inklusive. Kunden skal ikke tage stilling til teknik.</span><span class="en">Low setup, a low fixed price, everything included. The customer never has to think about tech.</span></p></div>
+      <div class="card"><h3><span class="da">Vi leverer hurtigt</span><span class="en">We deliver fast</span></h3><p class="small"><span class="da">Siderne bygges hurtigt, så din kunde ser resultatet tidligt.</span><span class="en">Sites are built fast, so your customer sees results early.</span></p></div>
     </div>
   </div></section>
 
   <section class="slide cover"><div class="wrap">
-    <div class="kick">9 · Næste skridt</div>
-    <h2>Klar til at starte?</h2>
+    <div class="kick"><span class="da">10 · Næste skridt</span><span class="en">10 · Next steps</span></div>
+    <h2><span class="da">Klar til at starte?</span><span class="en">Ready to start?</span></h2>
     <ol class="plan">
-      <li><b>Tal med Miradi</b> om dig, og om hvordan du vil arbejde.</li>
-      <li><b>Få dit headset godkendt.</b></li>
-      <li><b>Vælg din model</b>: Hunter, Hybrid eller Pacifist.</li>
-      <li><b>Underskriv aftalen</b>, og ring dit første opkald.</li>
+      <li><span class="da"><b>Tal med Miradi</b> om dig, og om hvordan du vil arbejde.</span><span class="en"><b>Talk to Miradi</b> about you and how you want to work.</span></li>
+      <li><span class="da"><b>Få dit headset godkendt.</b></span><span class="en"><b>Get your headset approved.</b></span></li>
+      <li><span class="da"><b>Vælg din model</b>: Hunter, Hybrid eller Pacifist.</span><span class="en"><b>Choose your model</b>: Hunter, Hybrid or Pacifist.</span></li>
+      <li><span class="da"><b>Underskriv aftalen</b>, og ring dit første opkald.</span><span class="en"><b>Sign the agreement</b> and make your first call.</span></li>
     </ol>
-    <p class="assume" style="margin-top:28px">Alle beløb er eksempler før skat, ikke en garanti. Din indtjening afhænger af, hvor meget du sælger. De endelige vilkår står i din aftale.</p>
+    <p class="assume" style="margin-top:28px"><span class="da">Alle beløb er eksempler før skat, ikke en garanti. Din indtjening afhænger af, hvor meget du sælger. De endelige vilkår står i din aftale.</span><span class="en">All amounts are examples before tax, not a guarantee. What you earn depends on how much you sell. The final terms are in your agreement.</span></p>
   </div></section>
 
   </div>
-  <div class="foot"><span class="hint">← → piletaster · swipe på mobil</span><button class="btn ghost" id="prev">Forrige</button><button class="btn" id="next">Næste</button></div>
+  <div class="foot"><span class="hint" id="hint">← → piletaster · swipe på mobil</span><button class="btn ghost" id="prev">Forrige</button><button class="btn" id="next">Næste</button></div>
 </div>
-<script src="../partner/model.js"></script>
+<script src="model.js"></script>
 <script>
 (() => {
-  const kr = v => Math.round(v).toLocaleString('da-DK') + ' kr.';
+  const H = document.documentElement;
+  const L = () => H.classList.contains('en') ? 'en' : 'da';
+  const T = (da, en) => L() === 'en' ? en : da;
+  const kr = v => L() === 'en' ? 'DKK ' + Math.round(v).toLocaleString('en-GB') : Math.round(v).toLocaleString('da-DK') + ' kr.';
   const P = MRLN.PACKAGES, C = MRLN.CONTRACTS, a = MRLN.DEFAULTS, mix = { basis: 0.3, standard: 0.55, plus: 0.15 };
-  const sim = (con, n) => MRLN.simulate([{ name: 'Du', contract: con, perMonth: n, mix }], 24, a, { quota: 24 });
-  const run = (con, n) => sim(con, n).map(r => r.agents[0].active + r.agents[0].passive);
+  const sim = (con, n, stopAt) => MRLN.simulate([{ name: 'Du', contract: con, perMonth: n, mix, stopAt }], 24, a, { quota: 24 });
+  const pay = R => R.map(r => r.agents[0].active + r.agents[0].passive);
+  const run = (con, n) => pay(sim(con, n));
   const sum = (x, f, t) => x.slice(f, t).reduce((s, v) => s + v, 0);
   const card = (v, l, s) => `<div class="card"><div class="num">${v}</div><div class="small">${l}</div>${s ? `<div class="small">${s}</div>` : ''}</div>`;
   const H2 = run('hybrid', 2), H3 = run('hybrid', 3), H5 = run('hybrid', 5);
+  const $ = id => document.getElementById(id);
 
-  document.getElementById('hero').innerHTML = card(kr(H3[0]), 'din første måned') + card(kr(H3[11]), 'om måneden efter 1 år') + card(kr(H3[23]), 'om måneden efter 2 år') + card(kr(sum(H3, 12, 24)), 'i alt i dit andet år');
-  document.getElementById('pk').innerHTML = Object.values(P).map(p => `<div class="card${p.name === 'Standard' ? ' hl' : ''}">${p.name === 'Standard' ? '<span class="tag">Mest valgt</span>' : ''}<h3>${p.name}</h3><div class="price">${p.month.toLocaleString('da-DK')} kr.<small> / md</small></div><p class="small">+ ${p.setup.toLocaleString('da-DK')} kr. i opstart · ${p.binding} mdr. binding</p></div>`).join('');
+  function render() {
+    $('hero').innerHTML = card(kr(H3[0]), T('din første måned', 'your first month')) + card(kr(H3[11]), T('om måneden efter 1 år', 'a month after 1 year')) + card(kr(H3[23]), T('om måneden efter 2 år', 'a month after 2 years')) + card(kr(sum(H3, 12, 24)), T('i alt i dit andet år', 'in total in your second year'));
 
-  let t = '<thead><tr><th>Pakke</th><th class="r">Du får ved salget</th><th class="r">Du får hver måned pr. kunde</th><th class="r">I alt det første år med kunden</th></tr></thead><tbody>';
-  for (const k in P) { const s = P[k].setup * C.hybrid.s, m = P[k].month * C.hybrid.m;
-    t += `<tr><td><b>${P[k].name}</b></td><td class="r">${kr(s)}</td><td class="r">${kr(m)}</td><td class="r"><b>${kr(s + m * 11)}</b></td></tr>`; }
-  document.getElementById('per').innerHTML = t + '</tbody>';
+    let st = `<thead><tr><th></th><th class="r">${T('Måned 12 (du sælger stadig)', 'Month 12 (still selling)')}</th><th class="r">${T('Måned 13 (du er stoppet)', 'Month 13 (you have stopped)')}</th><th class="r">${T('Måned 24', 'Month 24')}</th><th class="r">${T('I alt i år 2 uden at sælge', 'Total in year 2 without selling')}</th></tr></thead><tbody>`;
+    st += `<tr><td><b>${T('Almindeligt salgsjob', 'Normal sales job')}</b></td><td class="r">${T('provision', 'commission')}</td><td class="r">${kr(0)}</td><td class="r">${kr(0)}</td><td class="r">${kr(0)}</td></tr>`;
+    for (const k of ['hunter', 'hybrid', 'pacifist']) { const R = pay(sim(k, 3, 12));
+      st += `<tr><td><b>MRLN ${C[k].name}</b></td><td class="r">${kr(R[11])}</td><td class="r">${kr(R[12])}</td><td class="r">${kr(R[23])}</td><td class="r"><b>${kr(sum(R, 12, 24))}</b></td></tr>`; }
+    $('stop').innerHTML = st + '</tbody>';
 
-  document.getElementById('grow').innerHTML = card(kr(H2[23]), '2 salg om måneden', 'pr. md efter 2 år') + card(kr(H3[23]), '3 salg om måneden', 'pr. md efter 2 år') + card(kr(H5[23]), '5 salg om måneden', 'pr. md efter 2 år') + card(Math.round(sim('hybrid', 3)[23].customers), 'betalende kunder efter 2 år', 'ved 3 salg om måneden');
-  document.getElementById('h5').textContent = kr(H5[23]);
+    $('pk').innerHTML = Object.values(P).map(p => `<div class="card${p.name === 'Standard' ? ' hl' : ''}">${p.name === 'Standard' ? `<span class="tag">${T('Mest valgt', 'Most chosen')}</span>` : ''}<h3>${p.name}</h3><div class="price">${kr(p.month)}<small> / ${T('md', 'mo')}</small></div><p class="small">+ ${kr(p.setup)} ${T('i opstart', 'setup')} · ${p.binding} ${T('mdr. binding', 'months binding')}</p></div>`).join('');
 
-  const el = document.getElementById('cG'), W = 1000, Hh = 300, l = 70, r = 20, tp = 24, b = 34;
-  const series = [{ name: '5 salg/md', color: '#000', data: H5 }, { name: '3 salg/md', color: '#006bea', data: H3 }, { name: '2 salg/md', color: '#bbb', data: H2 }];
-  const max = Math.max(...H5) * 1.1, x = i => l + i * (W - l - r) / 23, y = v => tp + (Hh - tp - b) * (1 - v / max);
-  let g = '';
-  for (let k = 0; k <= 4; k++) { const v = max * k / 4; g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e3e3"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v / 1000)}k</text>`; }
-  for (let i = 2; i < 24; i += 3) g += `<text x="${x(i)}" y="${Hh - 10}" text-anchor="middle">md ${i + 1}</text>`;
-  series.forEach((s, j) => { g += `<path d="${s.data.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round"/><circle cx="${l + 14 + j * 160}" cy="12" r="5" fill="${s.color}"/><text x="${l + 24 + j * 160}" y="16" style="font-weight:600;fill:#000">${s.name}</text>`; });
-  el.innerHTML = g;
+    let t = `<thead><tr><th>${T('Pakke', 'Package')}</th><th class="r">${T('Du får ved salget', 'You get on the sale')}</th><th class="r">${T('Du får hver måned pr. kunde', 'You get every month per customer')}</th><th class="r">${T('I alt det første år med kunden', 'Total in the first year with the customer')}</th></tr></thead><tbody>`;
+    for (const k in P) { const s = P[k].setup * C.hybrid.s, m = P[k].month * C.hybrid.m;
+      t += `<tr><td><b>${P[k].name}</b></td><td class="r">${kr(s)}</td><td class="r">${kr(m)}</td><td class="r"><b>${kr(s + m * 11)}</b></td></tr>`; }
+    $('per').innerHTML = t + '</tbody>';
 
-  let c = '<thead><tr><th>Ved 3 salg om måneden</th><th class="r">Første måned</th><th class="r">Pr. md efter 1 år</th><th class="r">Pr. md efter 2 år</th><th class="r">I alt over 2 år</th></tr></thead><tbody>';
-  for (const k of ['hunter', 'hybrid', 'pacifist']) { const R = run(k, 3);
-    c += `<tr><td><b>${C[k].name}</b></td><td class="r">${kr(R[0])}</td><td class="r">${kr(R[11])}</td><td class="r">${kr(R[23])}</td><td class="r"><b>${kr(sum(R, 0, 24))}</b></td></tr>`; }
-  document.getElementById('cmp').innerHTML = c + '</tbody>';
+    $('grow').innerHTML = card(kr(H2[23]), T('2 salg om måneden', '2 sales a month'), T('pr. md efter 2 år', 'a month after 2 years')) + card(kr(H3[23]), T('3 salg om måneden', '3 sales a month'), T('pr. md efter 2 år', 'a month after 2 years')) + card(kr(H5[23]), T('5 salg om måneden', '5 sales a month'), T('pr. md efter 2 år', 'a month after 2 years')) + card(Math.round(sim('hybrid', 3)[23].customers), T('betalende kunder efter 2 år', 'paying customers after 2 years'), T('ved 3 salg om måneden', 'at 3 sales a month'));
+    document.querySelectorAll('.h5').forEach(e => e.textContent = kr(H5[23]));
+
+    const el = $('cG'), W = 1000, Hh = 300, l = 70, r = 20, tp = 24, b = 34;
+    const sal = T('salg/md', 'sales/mo'), series = [{ name: '5 ' + sal, color: '#000', data: H5 }, { name: '3 ' + sal, color: '#006bea', data: H3 }, { name: '2 ' + sal, color: '#bbb', data: H2 }];
+    const max = Math.max(...H5) * 1.1, x = i => l + i * (W - l - r) / 23, y = v => tp + (Hh - tp - b) * (1 - v / max);
+    let g = '';
+    for (let k = 0; k <= 4; k++) { const v = max * k / 4; g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e3e3"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v / 1000)}k</text>`; }
+    for (let i = 2; i < 24; i += 3) g += `<text x="${x(i)}" y="${Hh - 10}" text-anchor="middle">${T('md', 'mo')} ${i + 1}</text>`;
+    series.forEach((s, j) => { g += `<path d="${s.data.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round"/><circle cx="${l + 14 + j * 160}" cy="12" r="5" fill="${s.color}"/><text x="${l + 24 + j * 160}" y="16" style="font-weight:600;fill:#000">${s.name}</text>`; });
+    el.innerHTML = g;
+
+    let c = `<thead><tr><th>${T('Ved 3 salg om måneden', 'At 3 sales a month')}</th><th class="r">${T('Første måned', 'First month')}</th><th class="r">${T('Pr. md efter 1 år', 'Monthly after 1 year')}</th><th class="r">${T('Pr. md efter 2 år', 'Monthly after 2 years')}</th><th class="r">${T('I alt over 2 år', 'Total over 2 years')}</th></tr></thead><tbody>`;
+    for (const k of ['hunter', 'hybrid', 'pacifist']) { const R = run(k, 3);
+      c += `<tr><td><b>${C[k].name}</b></td><td class="r">${kr(R[0])}</td><td class="r">${kr(R[11])}</td><td class="r">${kr(R[23])}</td><td class="r"><b>${kr(sum(R, 0, 24))}</b></td></tr>`; }
+    $('cmp').innerHTML = c + '</tbody>';
+    document.getElementById('hint').textContent = T('← → piletaster · swipe på mobil', '← → arrow keys · swipe on mobile');
+    document.getElementById('prev').textContent = T('Forrige', 'Back');
+  }
+  // Danish unless the visitor picked English (or the link says ?lang=en)
+  const setLang = l => { H.classList.remove('da', 'en'); H.classList.add(l); H.lang = l; localStorage.setItem('mrln_saelger_lang', l);
+    document.querySelectorAll('.langpick button').forEach(b => b.classList.toggle('on', b.dataset.l === l)); render(); if (typeof show === 'function') show(i); };
+  document.querySelectorAll('.langpick button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 
   // navigation: one slide at a time, keys, buttons, swipe, #n deep links
   const S = [...document.querySelectorAll('.slide')], N = S.length;
@@ -188,7 +221,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   const show = (k, dir) => { k = Math.max(0, Math.min(N - 1, k));
     S.forEach((s, j) => { s.classList.toggle('on', j === k); s.classList.toggle('back', j < k); });
     i = k; document.getElementById('pos').textContent = (k + 1) + ' / ' + N; document.getElementById('prog').style.width = (k + 1) / N * 100 + '%';
-    document.getElementById('prev').disabled = k === 0; document.getElementById('next').textContent = k === N - 1 ? 'Forfra' : 'Næste';
+    document.getElementById('prev').disabled = k === 0; document.getElementById('next').textContent = k === N - 1 ? T('Forfra', 'Start over') : T('Næste', 'Next');
     history.replaceState(null, '', '#' + (k + 1)); S[k].scrollTop = 0; };
   document.getElementById('next').onclick = () => show(i === N - 1 ? 0 : i + 1);
   document.getElementById('prev').onclick = () => show(i - 1);
@@ -196,6 +229,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   let x0 = null; addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
   addEventListener('touchend', e => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); x0 = null; });
   show(i);
+  setLang(new URLSearchParams(location.search).get('lang') || localStorage.getItem('mrln_saelger_lang') || 'da');
 })();
 </script>
 </body>
