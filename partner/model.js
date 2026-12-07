@@ -2,8 +2,8 @@
 // Prices are ex VAT (terms 3.1). Expected-value model: fractional customers, deterministic.
 const MRLN = (() => {
   const PACKAGES = {
-    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 6 },   // sir 7 Dec: ~1 h of work per site incl. feedback
-    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 6 },
+    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12 },  // sir 7 Dec: ~1 h of work per site incl. feedback; 12-month binding on all
+    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12 },
     plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12 },
   };
   const CONTRACTS = {

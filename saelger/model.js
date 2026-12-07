@@ -1,7 +1,7 @@
 const MRLN = (() => {
   const PACKAGES = {
-    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 6 },
-    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 6 },
+    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12 },
+    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12 },
     plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12 },
   };
   const CONTRACTS = {
