@@ -100,7 +100,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
     <div class="kick">6 · Side om side</div>
     <h2>Hvad sælgerne gør ved tallene.</h2>
     <div class="tbl"><table id="cmp"></table></div>
-    <p class="assume">Overskud efter sælgernes provision, kortgebyrer, drift og 3.000 kr. i faste udgifter om måneden. Hver af os hæver 80 % af overskuddet delt i to; 20 % bliver i firmaet. Alt er før skat.</p>
+    <p class="assume">Overskuddet er det, der er tilbage, når sælgerne er betalt, og kortgebyrer, drift og 3.000 kr. i faste udgifter er trukket fra. Hver af os to får 40 % af overskuddet; de sidste 20 % bliver i firmaet. Alt er før skat.</p>
   </div></section>
 
   <section class="slide"><div class="wrap">
@@ -204,9 +204,9 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   document.getElementById('aA').textContent = 'Antagelser: 30 % Basis, 55 % Standard, 15 % Plus. 3 % opsigelser om måneden efter binding. 3.000 kr. i faste udgifter om måneden. Vi bygger og opdaterer selv, så vores tid er ikke regnet som udgift (se side 7).';
 
   const rowsC = [['Os to', A], ['Os to + 2 sælgere', B2], ['Os to + 3 sælgere', B]];
-  let h = '<thead><tr><th></th><th class="r">Kunder 12 mdr.</th><th class="r">Kunder 24 mdr.</th><th class="r">Overskud pr. md (24)</th><th class="r">Hver hæver pr. md (12)</th><th class="r">Hver hæver pr. md (24)</th><th class="r">Sælgerne tjener pr. md (24)</th></tr></thead><tbody>';
-  for (const [n, R] of rowsC) { const s = R[23].agents.filter(g => g.contract !== 'owner').reduce((x, g) => x + g.active + g.passive, 0);
-    h += `<tr><td><b>${n}</b></td><td class="r">${Math.round(R[11].customers)}</td><td class="r">${Math.round(R[23].customers)}</td><td class="r">${kr(profit(R[23]))}</td><td class="r">${kr(each(R[11]))}</td><td class="r"><b>${kr(each(R[23]))}</b></td><td class="r">${s ? kr(s) : '-'}</td></tr>`; }
+  let h = '<thead><tr><th></th><th class="r">Kunder efter 1 år</th><th class="r">Kunder efter 2 år</th><th class="r">Firmaets overskud pr. md efter 2 år</th><th class="r">Hver af os to får pr. md efter 1 år</th><th class="r">Hver af os to får pr. md efter 2 år</th><th class="r">Hver sælger får pr. md efter 2 år</th></tr></thead><tbody>';
+  for (const [n, R] of rowsC) { const sel = R[23].agents.filter(g => g.contract !== 'owner'), k = sel.length, s = sel.reduce((x, g) => x + g.active + g.passive, 0);
+    h += `<tr><td><b>${n}</b></td><td class="r">${Math.round(R[11].customers)}</td><td class="r">${Math.round(R[23].customers)}</td><td class="r">${kr(profit(R[23]))}</td><td class="r">${kr(each(R[11]))}</td><td class="r"><b>${kr(each(R[23]))}</b></td><td class="r">${s ? `<b>${kr(s / k)}</b><div class="small">${kr(s)} i alt for ${k} sælgere</div>` : 'ingen sælgere'}</td></tr>`; }
   document.getElementById('cmp').innerHTML = h + '</tbody>';
 
   const buildH = Object.keys(P).reduce((x, k) => x + mix[k] * P[k].buildH, 0);
