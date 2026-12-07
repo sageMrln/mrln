@@ -1,8 +1,8 @@
 const MRLN = (() => {
   const PACKAGES = {
-    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12 },
-    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12 },
-    plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12 },
+    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12, pts: 0.5 },
+    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12, pts: 1 },
+    plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12, pts: 2 },
   };
   const CONTRACTS = {
     hunter:   { name: 'Hunter',   s: 0.9,  m: 0.1,  quota: 8 },
@@ -56,11 +56,12 @@ const MRLN = (() => {
         if (r && ag.stopAt == null && R.quitP && r() < R.quitP) ag.stopAt = t;
         const selling = ag.stopAt == null || t < ag.stopAt;
         const n = selling ? (r ? poisson(r, ag.perMonth) : ag.perMonth) : 0;
-        ag.sales.push(n); row.newSales += n;
+        row.newSales += n;
         for (const co of ag.cohorts) if (t - co.t >= PACKAGES[co.pkg].binding) co.n = r ? co.n - binom(r, co.n, a.churn) : co.n * (1 - a.churn);
         const fresh = {};
         if (r) for (let i = 0; i < n; i++) { const k = pick(r, ag.mix); fresh[k] = (fresh[k] || 0) + 1; }
         else for (const k of Object.keys(PACKAGES)) fresh[k] = n * (ag.mix[k] || 0);
+        ag.sales.push(Object.keys(fresh).reduce((x, k) => x + fresh[k] * (PACKAGES[k].pts ?? 1), 0));
         let act = 0, b = 0;
         for (const pkg in fresh) {
           const k = fresh[pkg]; if (!k) continue;

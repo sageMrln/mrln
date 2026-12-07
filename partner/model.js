@@ -2,12 +2,12 @@
 // Prices are ex VAT (terms 3.1). Expected-value model: fractional customers, deterministic.
 const MRLN = (() => {
   const PACKAGES = {
-    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12 },  // sir 7 Dec: ~1 h of work per site incl. feedback; 12-month binding on all
-    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12 },
-    plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12 },
+    basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12, pts: 0.5 },  // sir 7 Dec: ~1 h of work per site incl. feedback; 12-month binding on all
+    standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12, pts: 1 },
+    plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12, pts: 2 },   // sir 8 Dec: quota counts value, Plus ~2.1x Standard over 12 months
   };
   const CONTRACTS = {
-    hunter:   { name: 'Hunter',   s: 0.9,  m: 0.1,  quota: 8 },    // quota = sales per 12 months; each contract gives MRLN ~150k kr./yr at quota
+    hunter:   { name: 'Hunter',   s: 0.9,  m: 0.1,  quota: 8 },    // quota = points per 12 months (Basis 0.5, Standard 1, Plus 2); each contract gives MRLN ~150k kr./yr at quota
     hybrid:   { name: 'Hybrid',   s: 0.5,  m: 0.5,  quota: 13 },   // recommended; proposal was 40/40
     pacifist: { name: 'Pacifist', s: 0.25, m: 0.75, quota: 21 },   // sir 7 Dec: 25/75 keeps MRLN positive even if every seller stops
   };
@@ -73,11 +73,12 @@ const MRLN = (() => {
         if (r && ag.stopAt == null && R.quitP && r() < R.quitP) ag.stopAt = t;   // partner walks away
         const selling = ag.stopAt == null || t < ag.stopAt;
         const n = selling ? (r ? poisson(r, ag.perMonth) : ag.perMonth) : 0;
-        ag.sales.push(n); row.newSales += n;
+        row.newSales += n;
         for (const co of ag.cohorts) if (t - co.t >= PACKAGES[co.pkg].binding) co.n = r ? co.n - binom(r, co.n, a.churn) : co.n * (1 - a.churn);
         const fresh = {};
         if (r) for (let i = 0; i < n; i++) { const k = pick(r, ag.mix); fresh[k] = (fresh[k] || 0) + 1; }
         else for (const k of Object.keys(PACKAGES)) fresh[k] = n * (ag.mix[k] || 0);
+        ag.sales.push(Object.keys(fresh).reduce((x, k) => x + fresh[k] * (PACKAGES[k].pts ?? 1), 0));   // quota points this month
         let act = 0, b = 0;
         for (const pkg in fresh) {
           const k = fresh[pkg]; if (!k) continue;
@@ -87,7 +88,7 @@ const MRLN = (() => {
           row.costs += (s.rev - s.agent - s.keep - s.agent * a.empLoad) * k;
           act += s.agent * k; b += saleBonus(pkg, ag.contract, a, R.saleBonusPct) * k;
         }
-        // eligibility: rolling 12-month sales vs quota (pro rata in year one, waived during ramp)
+        // eligibility: rolling 12-month points vs quota (pro rata in year one, waived during ramp)
         const win = ag.sales.slice(-12).reduce((x, y) => x + y, 0);
         const need = t < R.ramp ? 0 : (CONTRACTS[ag.contract].quota ?? R.quota) * Math.min(1, (t + 1) / 12);   // contract quota wins
         if (win + 1e-9 >= need) ag.until = t + 12;   // hitting the quota earns the next 12 months
