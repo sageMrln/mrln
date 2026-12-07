@@ -48,7 +48,7 @@
     for (let i = 0; i <= ticks; i++) { const v = min + step * i; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v).toLocaleString('da-DK')}</text>`; }
     const every = Math.ceil(labels.length / 12);
     labels.forEach((l, i) => { if (i % every === 0 || i === labels.length - 1) g += `<text x="${x(i)}" y="${Hh - 10}" text-anchor="middle">${l}</text>`; });
-    if (min < 0) g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(0)}" y2="${y(0)}" style="stroke:#f87171;stroke-dasharray:4 4"/>`;
+    if (min < 0) g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(0)}" y2="${y(0)}" style="stroke:#d6312b;stroke-dasharray:4 4"/>`;
     g += '</g>';
     const paths = series.map(s => { const d = s.data.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(''); return `<path class="ln draw" d="${d}" stroke="${s.color}" style="--len:4000"/>`; }).join('');
     el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img">${g}${paths}</svg><div class="keys">${series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;

@@ -5,7 +5,7 @@ const Pages = (() => {
   const MIX = { basis: 0.3, standard: 0.55, plus: 0.15 };
   const TIERS = [{ n: 10, years: 2, name: 'Bronze' }, { n: 25, years: 2, name: 'Sølv|Silver' }, { n: 50, years: 3, name: 'Guld|Gold' }, { n: 100, years: 4, name: 'Platin|Platinum' }];
   const tn = s => (s.includes('|') ? T(...s.split('|')) : s);
-  const COL = { hunter: '#fbbf24', hybrid: '#4c8dff', pacifist: '#2dd4bf', h40: '#f87171' };
+  const COL = { hunter: '#b86e00', hybrid: '#006bea', pacifist: '#000000', h40: '#d6312b' };
   const cls = v => (v < 0 ? 'bad' : 'good');
   const rerun = f => { f(); document.addEventListener('langchange', f); };
   // range inputs show their value with the unit from data-unit
@@ -70,7 +70,7 @@ const Pages = (() => {
   function quota() {
     rerun(() => {
       const months = 36, labels = [...Array(months).keys()].map(m => T('md ', 'mo ') + (m + 1));
-      const cols = ['#6b7a99', '#2dd4bf', '#4c8dff', '#fbbf24'];
+      const cols = ['#9a9a9a', '#000000', '#006bea', '#b86e00'];
       const series = [1, 2, 3, 4].map((pm, i) => ({ name: pm + T(' salg/md', ' sales/mo'), color: cols[i],
         data: MRLN.simulate([{ name: 'P', contract: 'pacifist', perMonth: pm, mix: MIX }], months, MRLN.DEFAULTS, { quota: 24 }).map(r => r.agents[0].passive) }));
       lineChart($('qchart'), labels, series);
@@ -201,15 +201,15 @@ const Pages = (() => {
         ...(bands ? [[Math.round(bands.lossRisk * 100) + ' %', T('risiko for underskud i sidste måned', 'chance of a loss in the last month'), T('200 tilfældige fremtider', '200 random futures')]] : [])]
         .map(([v, l, s]) => `<div class="card"><div class="num">${v}</div><div class="small">${l}</div>${s ? `<div class="small">${s}</div>` : ''}</div>`).join('');
       const labels = base.map(r => T('md ', 'mo ') + (r.t + 1));
-      const s1 = [{ name: T('Omsætning', 'Revenue'), color: '#6b7a99', data: base.map(r => r.revenue) },
-        { name: T('Dækningsbidrag', 'Contribution'), color: '#4c8dff', data: base.map(r => r.contribution) },
-        { name: T('Resultat (ingen stopper)', 'Profit (no one quits)'), color: '#2dd4bf', data: base.map(r => r.contribution - fixed) }];
-      if (bands) s1.push({ name: T('Resultat, midterste fremtid', 'Profit, median future'), color: '#a78bfa', data: bands.p50 }, { name: T('Resultat, dårlige 10 %', 'Profit, worst 10%'), color: '#f87171', data: bands.p10 }, { name: T('Resultat, gode 10 %', 'Profit, best 10%'), color: '#34d399', data: bands.p90 });
+      const s1 = [{ name: T('Omsætning', 'Revenue'), color: '#9a9a9a', data: base.map(r => r.revenue) },
+        { name: T('Dækningsbidrag', 'Contribution'), color: '#006bea', data: base.map(r => r.contribution) },
+        { name: T('Resultat (ingen stopper)', 'Profit (no one quits)'), color: '#000000', data: base.map(r => r.contribution - fixed) }];
+      if (bands) s1.push({ name: T('Resultat, midterste fremtid', 'Profit, median future'), color: '#6b4ce6', data: bands.p50 }, { name: T('Resultat, dårlige 10 %', 'Profit, worst 10%'), color: '#d6312b', data: bands.p10 }, { name: T('Resultat, gode 10 %', 'Profit, best 10%'), color: '#0a8a4f', data: bands.p90 });
       lineChart($('c1'), labels, s1, { instant: true });
       // partners: individually if few, grouped by contract if many
       const many = agents.length > 6;
       const s2 = many ? CK.map(c => ({ name: C[c].name, color: COL[c], data: base.map(r => r.agents.filter(g => g.contract === c).reduce((x, g) => x + g.active + g.passive + g.bonus, 0)) }))
-        : agents.map((g, i) => ({ name: g.name + ' (' + C[g.contract].name + ')', color: ['#fbbf24', '#4c8dff', '#2dd4bf', '#a78bfa', '#f87171', '#34d399'][i], data: base.map(r => r.agents[i].active + r.agents[i].passive + r.agents[i].bonus) }));
+        : agents.map((g, i) => ({ name: g.name + ' (' + C[g.contract].name + ')', color: ['#b86e00', '#006bea', '#000000', '#6b4ce6', '#d6312b', '#0a8a4f'][i], data: base.map(r => r.agents[i].active + r.agents[i].passive + r.agents[i].bonus) }));
       lineChart($('c2'), labels, s2, { instant: true });
       const sum = (rows, f) => rows.reduce((x, r) => x + f(r), 0);
       $('pt').innerHTML = `<thead><tr><th>${T('Partner', 'Partner')}</th><th>${T('Kontrakt', 'Contract')}</th><th class="r">${T('Kunder', 'Customers')}</th><th class="r">${T('Aktiv i alt', 'Active total')}</th><th class="r">${T('Passiv sidste md', 'Passive last mo')}</th><th class="r">${T('Bonusser i alt', 'Bonuses total')}</th><th class="r">${T('Tjent i alt', 'Earned total')}</th></tr></thead><tbody>`
