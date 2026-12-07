@@ -4,6 +4,7 @@ const MRLN = (() => {
   const PACKAGES = {
     basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12, pts: 0.5 },  // sir 7 Dec: ~1 h of work per site incl. feedback; 12-month binding on all
     standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12, pts: 1 },
+    standard_lm: { name: 'Standard + Leadmotor', setup: 2995 + 995, month: 449 + 249, buildH: 1, binding: 12, pts: 1.5 },   // sir 8 Dec: Leadmotor is an add-on to Standard, included in Plus
     plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12, pts: 2 },   // sir 8 Dec: quota counts value, Plus ~2.1x Standard over 12 months
   };
   const CONTRACTS = {

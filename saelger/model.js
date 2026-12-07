@@ -2,6 +2,7 @@ const MRLN = (() => {
   const PACKAGES = {
     basis:    { name: 'Basis',    setup: 1495, month: 299, buildH: 1,  binding: 12, pts: 0.5 },
     standard: { name: 'Standard', setup: 2995, month: 449, buildH: 1,  binding: 12, pts: 1 },
+    standard_lm: { name: 'Standard + Leadmotor', setup: 2995 + 995, month: 449 + 249, buildH: 1, binding: 12, pts: 1.5 },
     plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12, pts: 2 },
   };
   const CONTRACTS = {

@@ -48,8 +48,8 @@ const Pages = (() => {
       const scale = Math.max(1, Math.ceil(n / 100));          // monitoring plan per 100 sites
       const infra = st.reduce((x, [, v]) => x + v, 0) * scale;
       const hours = n * own * mins / 60, labour = hours * hr;
-      const avgMonth = PK.reduce((x, k) => x + MIX[k] * P[k].month, 0), rev = n * avgMonth;
-      const cardFees = n * PK.reduce((x, k) => x + MIX[k] * (P[k].month * 0.015 + 1.8), 0);
+      const avgMonth = PK.reduce((x, k) => x + (MIX[k] || 0) * P[k].month, 0), rev = n * avgMonth;
+      const cardFees = n * PK.reduce((x, k) => x + (MIX[k] || 0) * (P[k].month * 0.015 + 1.8), 0);
       const total = infra + labour + cardFees;
       $('cost-cards').innerHTML = [
         [infra, T('Drift i alt pr. md', 'Running cost per mo'), kr(infra / n, 2) + T(' pr. side', ' per site')],
@@ -95,8 +95,8 @@ const Pages = (() => {
     // steady state: monthly contribution per customer, blended over contract mix and package mix
     const a = { ...MRLN.DEFAULTS, serviceMin: o.svc, rate: o.rate, churn: o.churn };
     const perCust = CK.reduce((x, c) => x + o.cmix[c] * MRLN.avgKeep(c, o.pmix, a), 0);
-    const setupKeep = CK.reduce((x, c) => x + o.cmix[c] * PK.reduce((y, p) => y + o.pmix[p] * MRLN.perSetup(p, c, a).keep, 0), 0);
-    const life = PK.reduce((x, p) => x + o.pmix[p] * MRLN.lifetime(p, a), 0);
+    const setupKeep = CK.reduce((x, c) => x + o.cmix[c] * PK.reduce((y, p) => y + (o.pmix[p] || 0) * MRLN.perSetup(p, c, a).keep, 0), 0);
+    const life = PK.reduce((x, p) => x + (o.pmix[p] || 0) * MRLN.lifetime(p, a), 0);
     const need = o.owners.reduce((x, w) => x + w.draw, 0) / (1 - o.retain) + o.fixed;   // contribution MRLN must earn per month
     const customers = Math.max(0, need) / perCust;
     const salesPerMonth = customers / life;                                             // to hold that base steady
@@ -137,7 +137,7 @@ const Pages = (() => {
     const table = () => {
       $('ag').innerHTML = `<thead><tr><th>${T('Partner', 'Partner')}</th><th>${T('Kontrakt', 'Contract')}</th><th>${T('Salg/md', 'Sales/mo')}</th><th>Basis %</th><th>Standard %</th><th>Plus %</th><th>${T('Stopper efter md', 'Stops after mo')}</th><th></th></tr></thead><tbody>`
         + agents.map((g, i) => `<tr data-i="${i}"><td><input type="text" data-k="name" value="${g.name}"></td><td><select data-k="contract">${CK.map(c => `<option value="${c}" ${c === g.contract ? 'selected' : ''}>${C[c].name}</option>`).join('')}</select></td>`
-          + `<td><input type="number" step="0.5" min="0" data-k="perMonth" value="${g.perMonth}"></td>` + PK.map(p => `<td><input type="number" min="0" max="100" data-m="${p}" value="${Math.round(g.mix[p] * 100)}"></td>`).join('')
+          + `<td><input type="number" step="0.5" min="0" data-k="perMonth" value="${g.perMonth}"></td>` + PK.map(p => `<td><input type="number" min="0" max="100" data-m="${p}" value="${Math.round((g.mix[p] || 0) * 100)}"></td>`).join('')
           + `<td><input type="number" min="0" data-k="stopAt" value="${g.stopAt ?? ''}" placeholder="-"></td><td><button class="btn sm ghost" data-del="${i}">×</button></td></tr>`).join('') + '</tbody>';
     };
     $('ag').addEventListener('input', e => {
