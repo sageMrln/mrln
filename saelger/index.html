@@ -116,7 +116,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
     <div class="grid g3">
       <div class="card"><h3>Hunter</h3><div class="price">90/10</div><p class="small"><span class="da">90 % af opstarten, 10 % af månedsprisen. Mest i hånden med det samme.</span><span class="en">90% of the setup, 10% of the monthly price. The most cash up front.</span></p></div>
       <div class="card hl"><span class="tag"><span class="da">Anbefalet</span><span class="en">Recommended</span></span><h3>Hybrid</h3><div class="price">50/50</div><p class="small"><span class="da">Halvdelen af opstarten, halvdelen hver måned. God start og en løn, der vokser.</span><span class="en">Half the setup, half every month. A good start and pay that grows.</span></p></div>
-      <div class="card"><h3>Pacifist</h3><div class="price">10/90</div><p class="small"><span class="da">10 % af opstarten, 90 % hver måned. Langsom start, størst passiv indkomst.</span><span class="en">10% of the setup, 90% every month. Slow start, the biggest passive income.</span></p></div>
+      <div class="card"><h3>Pacifist</h3><div class="price">25/75</div><p class="small"><span class="da">25 % af opstarten, 75 % hver måned. Langsommere start, størst passiv indkomst.</span><span class="en">25% of the setup, 75% every month. Slower start, the biggest passive income.</span></p></div>
     </div>
     <div class="tbl" style="margin-top:22px"><table id="cmp"></table></div>
     <p class="assume"><span class="da">Regnet med 30 % Basis, 55 % Standard og 15 % Plus, og at ca. 3 % af kunderne siger op hver måned efter bindingsperioden. Før skat.</span><span class="en">Calculated with 30% Basis, 55% Standard and 15% Plus, and about 3% of customers cancelling each month after the binding period. Before tax.</span></p>
@@ -137,7 +137,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
     <div class="kick"><span class="da">9 · Kvoten</span><span class="en">9 · The quota</span></div>
     <h2><span class="da">Én regel: hold farten.</span><span class="en">One rule: keep the pace.</span></h2>
     <div class="grid g3">
-      <div class="card"><h3><span class="da">2 salg om måneden</span><span class="en">2 sales a month</span></h3><p class="small"><span class="da">24 salg på 12 måneder giver dig fuld månedlig provision de næste 12 måneder.</span><span class="en">24 sales in 12 months gives you full monthly commission for the next 12 months.</span></p></div>
+      <div class="card"><h3><span class="da">Din kvote pr. år</span><span class="en">Your yearly quota</span></h3><p class="small"><span class="da">Hunter 8, Hybrid 13, Pacifist 21 salg på 12 måneder. Når du når den, får du fuld månedlig provision de næste 12 måneder.</span><span class="en">Hunter 8, Hybrid 13, Pacifist 21 sales in 12 months. Hit it and you get full monthly commission for the next 12 months.</span></p></div>
       <div class="card"><h3><span class="da">De første 3 måneder er fri</span><span class="en">The first 3 months are free</span></h3><p class="small"><span class="da">Mens du lærer, er der ingen kvote. Du får fuld provision uanset hvad.</span><span class="en">While you learn there is no quota. You get full commission no matter what.</span></p></div>
       <div class="card"><h3><span class="da">Under kvoten</span><span class="en">Below quota</span></h3><p class="small"><span class="da">Du beholder dine kunder, men får halv månedlig provision, indtil du er over kvoten igen. Provisionen ved salget er altid fuld.</span><span class="en">You keep your customers but get half the monthly commission until you are back over quota. Commission on the sale is always full.</span></p></div>
     </div>
@@ -177,7 +177,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   const T = (da, en) => L() === 'en' ? en : da;
   const kr = v => L() === 'en' ? 'DKK ' + Math.round(v).toLocaleString('en-GB') : Math.round(v).toLocaleString('da-DK') + ' kr.';
   const P = MRLN.PACKAGES, C = MRLN.CONTRACTS, a = MRLN.DEFAULTS, mix = { basis: 0.3, standard: 0.55, plus: 0.15 };
-  const sim = (con, n, stopAt) => MRLN.simulate([{ name: 'Du', contract: con, perMonth: n, mix, stopAt }], 24, a, { quota: 24 });
+  const sim = (con, n, stopAt) => MRLN.simulate([{ name: 'Du', contract: con, perMonth: n, mix, stopAt }], 24, a);
   const pay = R => R.map(r => r.agents[0].active + r.agents[0].passive);
   const run = (con, n) => pay(sim(con, n));
   const sum = (x, f, t) => x.slice(f, t).reduce((s, v) => s + v, 0);
@@ -230,7 +230,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
       + row(T('Salg pr. måned i din første måned', 'Sales per month in your first month'), p => n0(G / p.act))
       + row(T('Salg pr. måned, når din portefølje er bygget op', 'Sales per month once your portfolio is built'), p => Math.round(G / (p.act + p.pas * p.life)))
       + row(T('Kunder du har i porteføljen til den tid', 'Customers in your portfolio by then'), p => n0(G / (p.act + p.pas * p.life) * p.life)) + '</tbody>';
-    const when = (c, n) => { const R = MRLN.simulate([{ name: 'Du', contract: c, perMonth: n, mix }], 180, a, { quota: 24 }); const i = R.findIndex(r => r.agents[0].active + r.agents[0].passive >= G);
+    const when = (c, n) => { const R = MRLN.simulate([{ name: 'Du', contract: c, perMonth: n, mix }], 180, a); const i = R.findIndex(r => r.agents[0].active + r.agents[0].passive >= G);
       return i < 0 ? T('når det aldrig', 'never gets there') + `<div class="small">${T('højst', 'at most')} ${kr(R[179].agents[0].active + R[179].agents[0].passive)}</div>` : `${i + 1} ${T('mdr.', 'months')}<div class="small">${n * (i + 1)} ${T('salg i alt', 'sales in total')}</div>`; };
     $('time').innerHTML = th(T('Hvis du sælger fast', 'If you sell steadily')) + [5, 8, 10].map(n => `<tr><td>${n} ${T('salg om måneden', 'sales a month')}</td>` + K3.map(c => td(c, when(c, n))).join('') + '</tr>').join('') + '</tbody>';
     document.getElementById('hint').textContent = T('← → piletaster · swipe på mobil', '← → arrow keys · swipe on mobile');

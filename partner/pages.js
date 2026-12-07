@@ -27,7 +27,7 @@ const Pages = (() => {
         { name: 'Hunter 90/10', color: COL.hunter, data: tot(0.9, 0.1) },
         { name: 'Hybrid 50/50', color: COL.hybrid, data: tot(0.5, 0.5) },
         { name: 'Hybrid 40/40', color: COL.h40, data: tot(0.4, 0.4) },
-        { name: 'Pacifist 10/90', color: COL.pacifist, data: tot(0.1, 0.9) }]);
+        { name: 'Pacifist 25/75', color: COL.pacifist, data: tot(0.25, 0.75) }]);
     });
   }
 
@@ -72,7 +72,7 @@ const Pages = (() => {
       const months = 36, labels = [...Array(months).keys()].map(m => T('md ', 'mo ') + (m + 1));
       const cols = ['#9a9a9a', '#000000', '#006bea', '#b86e00'];
       const series = [1, 2, 3, 4].map((pm, i) => ({ name: pm + T(' salg/md', ' sales/mo'), color: cols[i],
-        data: MRLN.simulate([{ name: 'P', contract: 'pacifist', perMonth: pm, mix: MIX }], months, MRLN.DEFAULTS, { quota: 24 }).map(r => r.agents[0].passive) }));
+        data: MRLN.simulate([{ name: 'P', contract: 'pacifist', perMonth: pm, mix: MIX }], months, MRLN.DEFAULTS).map(r => r.agents[0].passive) }));
       lineChart($('qchart'), labels, series);
     });
   }
@@ -174,7 +174,7 @@ const Pages = (() => {
     function run() {
       const months = val('m');
       const a = { ...MRLN.DEFAULTS, churn: val('ch') / 100, hostPerSite: val('hs'), serviceMin: val('sv'), rate: val('rt'), pacifistCare: $('pc').checked, empLoad: $('em').checked ? 0.125 : 0 };
-      const rules = { quota: val('qt'), tiers: $('bo').checked ? TIERS : [], loyaltyPct: val('lp') / 100, saleBonusPct: val('sb') / 100, quitP: val('qp') / 100 };
+      const rules = { tiers: $('bo').checked ? TIERS : [], loyaltyPct: val('lp') / 100, saleBonusPct: val('sb') / 100, quitP: val('qp') / 100 };
       const fixed = val('fx'), retain = val('re') / 100, two = $('two').checked, share1 = two ? val('sh') / 100 : 1;
       const owner = r => { const profit = r.contribution - fixed, out = Math.max(0, profit) * (1 - retain); return { profit, m: out * share1, h: out * (1 - share1), kept: profit - out }; };
       const base = MRLN.simulate(agents, months, a, rules);

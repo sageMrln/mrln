@@ -7,9 +7,9 @@ const MRLN = (() => {
     plus:     { name: 'Plus',     setup: 6995, month: 899, buildH: 1,  binding: 12 },
   };
   const CONTRACTS = {
-    hunter:   { name: 'Hunter',   s: 0.9, m: 0.1 },
-    hybrid:   { name: 'Hybrid',   s: 0.5, m: 0.5 },   // recommended; proposal was 40/40
-    pacifist: { name: 'Pacifist', s: 0.1, m: 0.9 },
+    hunter:   { name: 'Hunter',   s: 0.9,  m: 0.1,  quota: 8 },    // quota = sales per 12 months; each contract gives MRLN ~150k kr./yr at quota
+    hybrid:   { name: 'Hybrid',   s: 0.5,  m: 0.5,  quota: 13 },   // recommended; proposal was 40/40
+    pacifist: { name: 'Pacifist', s: 0.25, m: 0.75, quota: 21 },   // sir 7 Dec: 25/75 keeps MRLN positive even if every seller stops
   };
   // Assumptions - every one is a slider on the site.
   const DEFAULTS = {
@@ -89,7 +89,7 @@ const MRLN = (() => {
         }
         // eligibility: rolling 12-month sales vs quota (pro rata in year one, waived during ramp)
         const win = ag.sales.slice(-12).reduce((x, y) => x + y, 0);
-        const need = t < R.ramp ? 0 : R.quota * Math.min(1, (t + 1) / 12);
+        const need = t < R.ramp ? 0 : (CONTRACTS[ag.contract].quota ?? R.quota) * Math.min(1, (t + 1) / 12);   // contract quota wins
         if (win + 1e-9 >= need) ag.until = t + 12;   // hitting the quota earns the next 12 months
         const rate = t < R.ramp || t < (ag.until ?? 0) ? 1 : R.reducedRate;
         let rec = 0, cust = 0;

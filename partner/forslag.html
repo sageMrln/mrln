@@ -117,7 +117,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
     <div class="grid g3">
       <div class="card"><h3>Hunter</h3><div class="price">90/10</div><p class="small">90 % af opstarten, 10 % hver måned. Til den, der vil have penge nu.</p></div>
       <div class="card hl"><span class="tag">Anbefalet</span><h3>Hybrid</h3><div class="price">50/50</div><p class="small">Halvdelen nu, halvdelen hver måned. Den ærlige midte.</p></div>
-      <div class="card"><h3>Pacifist</h3><div class="price">10/90</div><p class="small">10 % af opstarten, 90 % hver måned. Til den, der bygger en stor fast indkomst.</p></div>
+      <div class="card"><h3>Pacifist</h3><div class="price">25/75</div><p class="small">25 % af opstarten, 75 % hver måned. Til den, der bygger en stor fast indkomst.</p></div>
     </div>
     <p class="assume">Sælgerne bygger ikke hjemmesider. De finder kunden og sender deres ønsker videre. Alt teknisk og alle opdateringer ligger hos MRLN.</p>
   </div></section>
@@ -170,7 +170,7 @@ ol.plan li::before{content:counter(n);position:absolute;left:20px;top:16px;width
   const FIXED = 3000 + CLAUDE, RETAIN = 0.2, MONTHS = 24, SPEED = 0.5; // SPEED: sir 7 Dec, Raphael builds/updates in half the hand time
   const own = n => ['Miradi', 'Hussi'].map(name => ({ name, contract: 'owner', perMonth: n, mix }));
   const sellers = (k, n) => [...Array(k).keys()].map(i => ({ name: 'Sælger ' + (i + 1), contract: 'hybrid', perMonth: n, mix }));
-  const run = ags => MRLN.simulate(ags, MONTHS, a, { quota: 24 });
+  const run = ags => MRLN.simulate(ags, MONTHS, a);
   const A = run(own(2)), B2 = run([...own(2), ...sellers(2, 3)]), B = run([...own(2), ...sellers(3, 3)]);
   const FASTTXT = `${kr(FIXED)} i faste udgifter om måneden (heraf ${kr(CLAUDE)} til Claude Ultra, der holder Raphael kørende)`;
   document.querySelectorAll('.fast').forEach(e => e.textContent = FASTTXT);
