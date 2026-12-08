@@ -154,4 +154,5 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 50px}
   .menu-btn{display:block}
 }
 @media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}section{padding:44px 0}.hero{padding:60px 0 40px}}
+@media (max-width:640px){th,td{padding:9px 6px;font-size:13px}}
 @media print{.bar,.progress,.pager{display:none}}
